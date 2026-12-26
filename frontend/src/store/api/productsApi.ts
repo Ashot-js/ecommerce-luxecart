@@ -1,4 +1,4 @@
-import { api, waitForServer } from './baseApi';
+import { api, KEEP_FOR_BACK, waitForServer } from './baseApi';
 import type {
   Product,
   Category,
@@ -23,6 +23,7 @@ export const productsApi = api.injectEndpoints({
         return qs ? `/products?${qs}` : '/products';
       },
       extraOptions: waitForServer,
+      keepUnusedDataFor: KEEP_FOR_BACK,
       providesTags: (result) =>
         result
           ? [
@@ -35,6 +36,7 @@ export const productsApi = api.injectEndpoints({
     getFeaturedProducts: builder.query<{ data: Product[] }, void>({
       query: () => '/products/featured',
       extraOptions: waitForServer,
+      keepUnusedDataFor: KEEP_FOR_BACK,
       providesTags: (result) =>
         result
           ? [
@@ -47,6 +49,7 @@ export const productsApi = api.injectEndpoints({
     getCategories: builder.query<{ data: Category[] }, void>({
       query: () => '/products/categories',
       extraOptions: waitForServer,
+      keepUnusedDataFor: KEEP_FOR_BACK,
       providesTags: (result) =>
         result
           ? [
@@ -58,6 +61,7 @@ export const productsApi = api.injectEndpoints({
 
     getProduct: builder.query<{ data: Product }, string>({
       query: (slugOrId) => `/products/${slugOrId}`,
+      keepUnusedDataFor: KEEP_FOR_BACK,
       providesTags: (_result, _error, slugOrId) => [{ type: 'Product', id: slugOrId }],
     }),
   }),

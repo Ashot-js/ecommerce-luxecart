@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, ScrollRestoration } from 'react-router';
 import Layout from './components/layout/Layout';
 import { AuthInit, AuthGuard, AdminGuard, PageLoader } from './components/auth/Guards';
 
@@ -20,12 +20,20 @@ const AdminOrders = lazy(() => import('./pages/admin/Orders'));
 
 const page = (el: React.ReactNode) => <Suspense fallback={<PageLoader />}>{el}</Suspense>;
 
+// New pages open at the top, Back and Forward return to the old place. A reload starts from the top too:
+// the products load anew, and the page is too short at first for the browser or the router to go back.
+window.history.scrollRestoration = 'manual';
+const openedAt = Date.now();
+const placeKey = ({ key }: { key: string }) => `${openedAt}-${key}`;
+const scrollPosition = <ScrollRestoration getKey={placeKey} />;
+
 export const router = createBrowserRouter([
   {
     path: '/',
     element: (
       <AuthInit>
         <Layout />
+        {scrollPosition}
       </AuthInit>
     ),
     children: [
@@ -50,6 +58,7 @@ export const router = createBrowserRouter([
     element: (
       <AuthInit>
         <AdminGuard />
+        {scrollPosition}
       </AuthInit>
     ),
     children: [

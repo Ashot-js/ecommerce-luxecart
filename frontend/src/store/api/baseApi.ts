@@ -18,6 +18,9 @@ export const waitForServer: RetryOptions = {
     (error as FetchBaseQueryError).status === 'FETCH_ERROR' && attempt <= MAX_RETRIES,
 };
 
+/** Seconds the shop's public data stays in memory, so Back shows a page at once and at the old place. */
+export const KEEP_FOR_BACK = 600;
+
 const baseQuery = fetchBaseQuery({
   baseUrl: BASE_URL,
   prepareHeaders: (headers, { getState }) => {
@@ -33,6 +36,8 @@ export const api = createApi({
   reducerPath: 'api',
   // No retries unless an endpoint asks for them, so an order is never sent twice.
   baseQuery: retry(baseQuery, { maxRetries: 0 }),
+  // Kept data older than a minute is shown at once and asked for again in the background.
+  refetchOnMountOrArgChange: 60,
   tagTypes: ['Products', 'Product', 'Cart', 'Orders', 'Order', 'User', 'Categories', 'AdminStats'],
   endpoints: () => ({}),
 });

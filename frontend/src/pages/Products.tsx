@@ -49,7 +49,8 @@ export default function Products() {
     if (value) params.set(key, value);
     else params.delete(key);
     if (key !== 'page') params.delete('page');
-    setSearchParams(params);
+    // A filter leaves the visitor in place, another page of results opens at the top.
+    setSearchParams(params, { preventScrollReset: key !== 'page' });
   };
 
   const handleSearch = (e: React.FormEvent) => {
