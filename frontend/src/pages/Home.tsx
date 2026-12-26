@@ -5,6 +5,7 @@ import { useGetFeaturedProductsQuery, useGetCategoriesQuery } from '../store/api
 import type { Product } from '../types';
 import { MOCK_FEATURED, MOCK_CATEGORIES } from '../data/mockData';
 import { PLACEHOLDER_IMAGE } from '../constants';
+import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Home.scss';
 
 // ---- Animation variants ----
@@ -140,6 +141,7 @@ export default function Home() {
           <AlertTriangle size={16} /> The store server is unavailable right now — showing demo products. Please try again in a minute.
         </div>
       )}
+      {!isOffline && (featuredLoading || categoriesLoading) && <ServerWakingBanner />}
       {/* ==================== HERO ==================== */}
       <section className="hero">
         <div className="hero__overlay" />

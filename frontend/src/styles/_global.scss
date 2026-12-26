@@ -256,6 +256,21 @@ img {
     text-decoration: underline;
     font-weight: $fw-medium;
   }
+
+  // Stays under the fixed header while scrolling, so it needs an opaque background
+  &--waking {
+    position: sticky;
+    top: $header-height;
+    z-index: $z-dropdown;
+    flex-wrap: nowrap;
+    background:
+      linear-gradient(rgba($color-warning, 0.15), rgba($color-warning, 0.15)),
+      $color-bg-primary;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
 }
 
 // ---- Route loading fallback ----

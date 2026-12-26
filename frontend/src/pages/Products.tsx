@@ -8,6 +8,7 @@ import { toast } from 'react-toastify';
 import type { Product, ProductFilters } from '../types';
 import { MOCK_PRODUCTS, MOCK_CATEGORIES } from '../data/mockData';
 import { PLACEHOLDER_IMAGE } from '../constants';
+import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Products.scss';
 import { apiErrorText } from '../utils/apiError';
 
@@ -22,7 +23,7 @@ export default function Products() {
   const searchQuery = searchParams.get('search') || undefined;
   const page = parseInt(searchParams.get('page') || '1', 10);
 
-  const { data, isLoading, isError } = useGetProductsQuery({
+  const { data, isLoading, isFetching, isError } = useGetProductsQuery({
     category, search: searchQuery, featured, sort_by: sortBy, page, limit: 12,
   });
   const { data: categoriesData, isError: catError } = useGetCategoriesQuery();
@@ -77,6 +78,7 @@ export default function Products() {
           <AlertTriangle size={16} /> The store server is unavailable right now — showing demo products. Please try again in a minute.
         </div>
       )}
+      {!isOffline && isFetching && <ServerWakingBanner />}
 
       {/* Header */}
       <section className="products-page__header">
