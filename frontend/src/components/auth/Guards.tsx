@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, Outlet } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../store';
-import { setUser, logout, useLazyGetMeQuery } from '../../store/slices/authSlice';
+import { setUser, logout, suspendSession, useLazyGetMeQuery } from '../../store/slices/authSlice';
 
 export function PageLoader() {
   return (
@@ -24,7 +24,11 @@ export function AuthInit({ children }: { children: React.ReactNode }) {
     getMe()
       .unwrap()
       .then((data) => dispatch(setUser(data.user)))
-      .catch(() => dispatch(logout()));
+      .catch((err: { status?: number | string }) => {
+        // 401: bad or expired token, 404: the account is gone. Anything else is the server's trouble.
+        const rejected = err.status === 401 || err.status === 404;
+        dispatch(rejected ? logout() : suspendSession());
+      });
   }, [token, getMe, dispatch]);
 
   return <>{children}</>;

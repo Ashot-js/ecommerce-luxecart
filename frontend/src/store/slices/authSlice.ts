@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { api } from '../api/baseApi';
+import { api, waitForServer } from '../api/baseApi';
 import type { User, LoginInput, RegisterInput, AuthResponse } from '../../types';
 
 interface AuthState {
@@ -36,13 +36,19 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       localStorage.removeItem('luxecart_token');
     },
+    /** The server could not check the token: act signed out for now, but keep it for the next visit. */
+    suspendSession: (state) => {
+      state.user = null;
+      state.token = null;
+      state.isAuthenticated = false;
+    },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
   },
 });
 
-export const { setCredentials, setUser, logout, setLoading } = authSlice.actions;
+export const { setCredentials, setUser, logout, suspendSession, setLoading } = authSlice.actions;
 export default authSlice.reducer;
 
 // ---- RTK Query endpoints for Auth ----
@@ -64,6 +70,7 @@ export const authApi = api.injectEndpoints({
     }),
     getMe: builder.query<{ user: User }, void>({
       query: () => '/auth/me',
+      extraOptions: waitForServer,
       providesTags: ['User'],
     }),
     updateProfile: builder.mutation<{ user: User }, Partial<User>>({

@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
 import { Mail, Lock, LogIn, ShoppingBag } from 'lucide-react';
 import { useLoginMutation, setCredentials } from '../store/slices/authSlice';
+import { apiErrorText } from '../utils/apiError';
 import './Login.scss';
 
 const Login = () => {
@@ -28,10 +29,12 @@ const Login = () => {
       dispatch(setCredentials(result));
       navigate('/');
     } catch (err: unknown) {
-      const message =
-        (err as { data?: { message?: string } })?.data?.message ||
-        'Login failed. Please check your credentials.';
-      setError(message);
+      const wrongCredentials = (err as { status?: number | string }).status === 401;
+      setError(
+        wrongCredentials
+          ? 'Login failed. Please check your credentials.'
+          : apiErrorText(err, 'Login failed. Please try again later.'),
+      );
     }
   };
 
