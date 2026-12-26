@@ -1,20 +1,37 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery, retry } from '@reduxjs/toolkit/query/react';
+import type { FetchBaseQueryError, RetryOptions } from '@reduxjs/toolkit/query/react';
 import type { RootState } from '../index';
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
+const RETRY_EVERY_MS = 3000;
+const MAX_RETRIES = 25;
+
+/**
+ * extraOptions for reads that wait for a sleeping server. While the free Render server wakes up
+ * (about a minute), it sends browsers its own loading page, which fetch reports as a network error.
+ */
+export const waitForServer: RetryOptions = {
+  backoff: () => new Promise((resolve) => setTimeout(resolve, RETRY_EVERY_MS)),
+  retryCondition: (error, _args, { attempt }) =>
+    (error as FetchBaseQueryError).status === 'FETCH_ERROR' && attempt <= MAX_RETRIES,
+};
+
+const baseQuery = fetchBaseQuery({
+  baseUrl: BASE_URL,
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.token;
+    if (token) {
+      headers.set('authorization', `Bearer ${token}`);
+    }
+    return headers;
+  },
+});
+
 export const api = createApi({
   reducerPath: 'api',
-  baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL,
-    prepareHeaders: (headers, { getState }) => {
-      const token = (getState() as RootState).auth.token;
-      if (token) {
-        headers.set('authorization', `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  // No retries unless an endpoint asks for them, so an order is never sent twice.
+  baseQuery: retry(baseQuery, { maxRetries: 0 }),
   tagTypes: ['Products', 'Product', 'Cart', 'Orders', 'Order', 'User', 'Categories', 'AdminStats'],
   endpoints: () => ({}),
 });

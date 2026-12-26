@@ -1,4 +1,4 @@
-import { api } from './baseApi';
+import { api, waitForServer } from './baseApi';
 import type {
   Product,
   Category,
@@ -22,6 +22,7 @@ export const productsApi = api.injectEndpoints({
         const qs = params.toString();
         return qs ? `/products?${qs}` : '/products';
       },
+      extraOptions: waitForServer,
       providesTags: (result) =>
         result
           ? [
@@ -33,6 +34,7 @@ export const productsApi = api.injectEndpoints({
 
     getFeaturedProducts: builder.query<{ data: Product[] }, void>({
       query: () => '/products/featured',
+      extraOptions: waitForServer,
       providesTags: (result) =>
         result
           ? [
@@ -44,6 +46,7 @@ export const productsApi = api.injectEndpoints({
 
     getCategories: builder.query<{ data: Category[] }, void>({
       query: () => '/products/categories',
+      extraOptions: waitForServer,
       providesTags: (result) =>
         result
           ? [
