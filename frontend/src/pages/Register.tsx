@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User, ShoppingBag, UserPlus } from 'lucide-react';
 import { useRegisterMutation, setCredentials } from '../store/slices/authSlice';
+import { apiErrorText } from '../utils/apiError';
 import './Register.scss';
 
 interface FormErrors {
@@ -67,10 +68,7 @@ const Register = () => {
       dispatch(setCredentials(result));
       navigate('/');
     } catch (err: unknown) {
-      const message =
-        (err as { data?: { message?: string } })?.data?.message ||
-        'Registration failed. Please try again.';
-      setErrors({ general: message });
+      setErrors({ general: apiErrorText(err, 'Registration failed. Please try again later.') });
     }
   };
 
