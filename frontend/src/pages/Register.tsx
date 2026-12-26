@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User, ShoppingBag, UserPlus } from 'lucide-react';
@@ -26,6 +26,9 @@ const Register = () => {
   const [register, { isLoading }] = useRegisterMutation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Set when a page sent the visitor here to sign in first; they return there afterwards.
+  const from = (location.state as { from?: string } | null)?.from ?? '/';
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -66,7 +69,7 @@ const Register = () => {
         password,
       }).unwrap();
       dispatch(setCredentials(result));
-      navigate('/');
+      navigate(from, { replace: true });
     } catch (err: unknown) {
       setErrors({ general: apiErrorText(err, 'Registration failed. Please try again later.') });
     }
@@ -222,7 +225,7 @@ const Register = () => {
 
         <p className="register__login">
           Already have an account?{' '}
-          <Link to="/login" className="register__login-link">
+          <Link to="/login" state={location.state} className="register__login-link">
             Sign in
           </Link>
         </p>

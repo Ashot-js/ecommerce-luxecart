@@ -3,14 +3,12 @@ import { Link, useSearchParams } from 'react-router';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, Star, ShoppingCart, AlertTriangle } from 'lucide-react';
 import { useGetProductsQuery, useGetCategoriesQuery } from '../store/api/productsApi';
-import { useAddToCartMutation } from '../store/slices/cartSlice';
-import { toast } from 'react-toastify';
-import type { Product, ProductFilters } from '../types';
+import { useAddToCart } from '../hooks/useAddToCart';
+import type { ProductFilters } from '../types';
 import { MOCK_PRODUCTS, MOCK_CATEGORIES } from '../data/mockData';
 import { PLACEHOLDER_IMAGE } from '../constants';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Products.scss';
-import { apiErrorText } from '../utils/apiError';
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -27,7 +25,7 @@ export default function Products() {
     category, search: searchQuery, featured, sort_by: sortBy, page, limit: 12,
   });
   const { data: categoriesData, isError: catError } = useGetCategoriesQuery();
-  const [addToCart, { isLoading: isAdding }] = useAddToCartMutation();
+  const { add, isAdding } = useAddToCart();
 
   // Fallback to mock data when API is down
   const mockFiltered = useMemo(() => {
@@ -58,17 +56,6 @@ export default function Products() {
     e.preventDefault();
     updateFilter('search', search || null);
   };
-
-  const handleAddToCart = async (product: Product) => {
-    try {
-      await addToCart({ product_id: product.id, quantity: 1 }).unwrap();
-      toast.success(`${product.name} added to cart`);
-    } catch (err) {
-      toast.error(apiErrorText(err));
-    }
-  };
-
-
 
   return (
     <div className="products-page">
@@ -223,7 +210,7 @@ export default function Products() {
 
                   <button
                     className="product-card__add-btn"
-                    onClick={() => handleAddToCart(product)}
+                    onClick={() => add(product)}
                     disabled={isAdding}
                   >
                     <ShoppingCart size={16} />

@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
 import { Mail, Lock, LogIn, ShoppingBag } from 'lucide-react';
@@ -14,6 +14,9 @@ const Login = () => {
   const [login, { isLoading }] = useLoginMutation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Set when a page sent the visitor here to sign in first; they return there afterwards.
+  const from = (location.state as { from?: string } | null)?.from ?? '/';
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -27,7 +30,7 @@ const Login = () => {
     try {
       const result = await login({ email: email.trim(), password }).unwrap();
       dispatch(setCredentials(result));
-      navigate('/');
+      navigate(from, { replace: true });
     } catch (err: unknown) {
       const wrongCredentials = (err as { status?: number | string }).status === 401;
       setError(
@@ -125,13 +128,13 @@ const Login = () => {
 
         <p className="login__register">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="login__register-link">
+          <Link to="/register" state={location.state} className="login__register-link">
             Create one
           </Link>
         </p>
 
         <p className="login__register">
-          <Link to="/register" className="login__register-link">
+          <Link to="/register" state={location.state} className="login__register-link">
             Create an account
           </Link>{' '}to start shopping.
         </p>

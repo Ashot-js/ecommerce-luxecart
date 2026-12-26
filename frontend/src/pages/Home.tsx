@@ -6,6 +6,7 @@ import type { Product } from '../types';
 import { MOCK_FEATURED, MOCK_CATEGORIES } from '../data/mockData';
 import { CATEGORY_IMAGES, PLACEHOLDER_IMAGE } from '../constants';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
+import { useAddToCart } from '../hooks/useAddToCart';
 import './Home.scss';
 
 // ---- Animation variants ----
@@ -41,6 +42,7 @@ function RatingStars({ rating }: { rating: number }) {
 // ---- ProductCard ----
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const imageSrc = product.image_url || PLACEHOLDER_IMAGE;
+  const { add, isAdding } = useAddToCart();
 
   return (
     <motion.div
@@ -82,10 +84,11 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         <button
           className="product-card__cart-btn"
           aria-label={`Add ${product.name} to cart`}
-          disabled={product.stock === 0}
+          onClick={() => add(product)}
+          disabled={product.stock === 0 || isAdding}
         >
           <ShoppingCart size={16} />
-          <span>{product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}</span>
+          <span>{product.stock === 0 ? 'Out of Stock' : isAdding ? 'Adding...' : 'Add to Cart'}</span>
         </button>
       </div>
     </motion.div>

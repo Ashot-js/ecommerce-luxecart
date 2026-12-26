@@ -2,30 +2,18 @@ import { useParams, Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { Star, ShoppingCart, Minus, Plus, Truck, Shield, RotateCcw, ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'react-toastify';
 import { useGetProductQuery } from '../store/api/productsApi';
-import { useAddToCartMutation } from '../store/slices/cartSlice';
+import { useAddToCart } from '../hooks/useAddToCart';
 import { PLACEHOLDER_IMAGE } from '../constants';
 import './ProductDetail.scss';
-import { apiErrorText } from '../utils/apiError';
 
 export default function ProductDetail() {
   const { slugOrId } = useParams<{ slugOrId: string }>();
   const { data, isLoading, isError } = useGetProductQuery(slugOrId!);
-  const [addToCart, { isLoading: adding }] = useAddToCartMutation();
+  const { add, isAdding } = useAddToCart();
   const [quantity, setQuantity] = useState(1);
 
   const product = data?.data;
-
-  const handleAddToCart = async () => {
-    if (!product) return;
-    try {
-      await addToCart({ product_id: product.id, quantity }).unwrap();
-      toast.success(`${product.name} added to cart`);
-    } catch (err) {
-      toast.error(apiErrorText(err));
-    }
-  };
 
   if (isLoading) {
     return (
@@ -153,11 +141,11 @@ export default function ProductDetail() {
 
                 <button
                   className="product-detail__add-btn"
-                  onClick={handleAddToCart}
-                  disabled={adding}
+                  onClick={() => add(product, quantity)}
+                  disabled={isAdding}
                 >
                   <ShoppingCart size={18} />
-                  {adding ? 'Adding...' : 'Add to Cart'}
+                  {isAdding ? 'Adding...' : 'Add to Cart'}
                 </button>
               </div>
             )}
