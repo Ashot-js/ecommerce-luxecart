@@ -12,18 +12,33 @@ const router = Router();
 // Slows down password guessing: 10 login/register attempts per IP per 15 minutes.
 const authLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 10, skipSuccessfulRequests: true });
 
-const email = z.string().trim().toLowerCase().email('Invalid email address').max(255);
+// The site shows these messages to visitors as they are.
+const email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .email('Invalid email address')
+  .max(255, 'Email must be at most 255 characters');
+const PASSWORD_TOO_LONG = 'Password must be at most 72 characters';
 
 const registerSchema = z.object({
   email,
-  password: z.string().min(8, 'Password must be at least 8 characters').max(72),
-  first_name: z.string().trim().min(1, 'First name is required').max(100),
-  last_name: z.string().trim().min(1, 'Last name is required').max(100),
+  password: z.string().min(8, 'Password must be at least 8 characters').max(72, PASSWORD_TOO_LONG),
+  first_name: z
+    .string()
+    .trim()
+    .min(1, 'First name is required')
+    .max(100, 'First name must be at most 100 characters'),
+  last_name: z
+    .string()
+    .trim()
+    .min(1, 'Last name is required')
+    .max(100, 'Last name must be at most 100 characters'),
 });
 
 const loginSchema = z.object({
   email,
-  password: z.string().min(1, 'Password is required').max(72),
+  password: z.string().min(1, 'Password is required').max(72, PASSWORD_TOO_LONG),
 });
 
 // Empty string clears an optional field; an omitted field keeps its value.
