@@ -9,7 +9,8 @@ const MAX_RETRIES = 25;
 
 /**
  * extraOptions for reads that wait for a sleeping server. While the free Render server wakes up
- * (about a minute), it sends browsers its own loading page, which fetch reports as a network error.
+ * (about a minute), it usually holds the request but can also refuse it. A refusal arrives as a
+ * network error, so ask again.
  */
 export const waitForServer: RetryOptions = {
   backoff: () => new Promise((resolve) => setTimeout(resolve, RETRY_EVERY_MS)),
