@@ -4,7 +4,7 @@ import { Star, ShoppingCart, ArrowRight, ChevronRight, AlertTriangle } from 'luc
 import { useGetFeaturedProductsQuery, useGetCategoriesQuery } from '../store/api/productsApi';
 import type { Product } from '../types';
 import { MOCK_FEATURED, MOCK_CATEGORIES } from '../data/mockData';
-import { PLACEHOLDER_IMAGE } from '../constants';
+import { CATEGORY_IMAGES, PLACEHOLDER_IMAGE } from '../constants';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Home.scss';
 
@@ -94,7 +94,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
 // ---- CategoryCard ----
 function CategoryCard({ name, slug, imageUrl }: { name: string; slug: string; imageUrl: string | null }) {
-  const bgImage = imageUrl || '/placeholder-category.svg';
+  const bgImage = imageUrl || CATEGORY_IMAGES[slug] || PLACEHOLDER_IMAGE;
 
   return (
     <motion.div className="category-card" variants={fadeInUp}>
