@@ -20,10 +20,18 @@
     box-shadow: $shadow-md;
   }
 
+  // Equal side columns keep the search in the middle of the page, above the centred content.
   &__inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 360px) minmax(max-content, 1fr);
     align-items: center;
     height: 100%;
+    gap: $space-4;
+  }
+
+  &__start {
+    display: flex;
+    align-items: center;
     gap: $space-4;
   }
 
@@ -84,8 +92,6 @@
   &__search {
     display: none;
     position: relative;
-    flex: 1;
-    max-width: 360px;
 
     @media (min-width: $bp-md) {
       display: flex;
@@ -128,7 +134,8 @@
     display: flex;
     align-items: center;
     gap: $space-1;
-    margin-left: auto;
+    grid-column: 3;
+    justify-self: end;
   }
 
   &__action-btn {

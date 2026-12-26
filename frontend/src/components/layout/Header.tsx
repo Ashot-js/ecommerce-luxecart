@@ -49,21 +49,23 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="header__inner container">
-        {/* Logo */}
-        <Link to="/" className="header__logo" onClick={() => dispatch(closeMobileMenu())}>
-          <span className="header__logo-text">Luxe</span>
-          <span className="header__logo-accent">Cart</span>
-        </Link>
+        <div className="header__start">
+          {/* Logo */}
+          <Link to="/" className="header__logo" onClick={() => dispatch(closeMobileMenu())}>
+            <span className="header__logo-text">Luxe</span>
+            <span className="header__logo-accent">Cart</span>
+          </Link>
 
-        {/* Desktop Nav */}
-        <nav className="header__nav">
-          <Link to="/" className="header__nav-link">Home</Link>
-          <Link to="/products" className="header__nav-link">Shop</Link>
-          <Link to="/products?featured=true" className="header__nav-link">Featured</Link>
-          {isAuthenticated && user?.role === 'admin' && (
-            <Link to="/admin" className="header__nav-link header__nav-link--admin">Admin</Link>
-          )}
-        </nav>
+          {/* Desktop Nav */}
+          <nav className="header__nav">
+            <Link to="/" className="header__nav-link">Home</Link>
+            <Link to="/products" className="header__nav-link">Shop</Link>
+            <Link to="/products?featured=true" className="header__nav-link">Featured</Link>
+            {isAuthenticated && user?.role === 'admin' && (
+              <Link to="/admin" className="header__nav-link header__nav-link--admin">Admin</Link>
+            )}
+          </nav>
+        </div>
 
         {/* Search bar */}
         <form className="header__search" onSubmit={handleSearch}>
