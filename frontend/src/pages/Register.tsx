@@ -167,46 +167,48 @@ const Register = () => {
             )}
           </div>
 
-          <div className="register__field">
-            <label htmlFor="password" className="register__label">
-              Password
-            </label>
-            <div className="register__input-wrapper">
-              <Lock size={18} className="register__input-icon" />
-              <input
-                id="password"
-                type="password"
-                className={`register__input${errors.password ? ' register__input--error' : ''}`}
-                placeholder="Min. 8 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-              />
+          <div className="register__row register__row--passwords">
+            <div className="register__field">
+              <label htmlFor="password" className="register__label">
+                Password
+              </label>
+              <div className="register__input-wrapper">
+                <Lock size={18} className="register__input-icon" />
+                <input
+                  id="password"
+                  type="password"
+                  className={`register__input${errors.password ? ' register__input--error' : ''}`}
+                  placeholder="Min. 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                />
+              </div>
+              {errors.password && (
+                <span className="register__field-error">{errors.password}</span>
+              )}
             </div>
-            {errors.password && (
-              <span className="register__field-error">{errors.password}</span>
-            )}
-          </div>
 
-          <div className="register__field">
-            <label htmlFor="confirm_password" className="register__label">
-              Confirm Password
-            </label>
-            <div className="register__input-wrapper">
-              <Lock size={18} className="register__input-icon" />
-              <input
-                id="confirm_password"
-                type="password"
-                className={`register__input${errors.confirm_password ? ' register__input--error' : ''}`}
-                placeholder="Re-enter password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                autoComplete="new-password"
-              />
+            <div className="register__field">
+              <label htmlFor="confirm_password" className="register__label">
+                Confirm Password
+              </label>
+              <div className="register__input-wrapper">
+                <Lock size={18} className="register__input-icon" />
+                <input
+                  id="confirm_password"
+                  type="password"
+                  className={`register__input${errors.confirm_password ? ' register__input--error' : ''}`}
+                  placeholder="Re-enter password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                />
+              </div>
+              {errors.confirm_password && (
+                <span className="register__field-error">{errors.confirm_password}</span>
+              )}
             </div>
-            {errors.confirm_password && (
-              <span className="register__field-error">{errors.confirm_password}</span>
-            )}
           </div>
 
           <button

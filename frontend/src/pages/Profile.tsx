@@ -92,14 +92,16 @@ export default function Profile() {
                 <span>Phone</span>
                 <input value={form.phone} onChange={(e) => setForm({...form, phone: e.target.value})} />
               </label>
-              <label className="profile__form-field">
-                <span>Address Line 1</span>
-                <input value={form.address_line1} onChange={(e) => setForm({...form, address_line1: e.target.value})} />
-              </label>
-              <label className="profile__form-field">
-                <span>Address Line 2</span>
-                <input value={form.address_line2} onChange={(e) => setForm({...form, address_line2: e.target.value})} />
-              </label>
+              <div className="profile__row">
+                <label className="profile__form-field">
+                  <span>Address Line 1</span>
+                  <input value={form.address_line1} onChange={(e) => setForm({...form, address_line1: e.target.value})} />
+                </label>
+                <label className="profile__form-field">
+                  <span>Address Line 2</span>
+                  <input value={form.address_line2} onChange={(e) => setForm({...form, address_line2: e.target.value})} />
+                </label>
+              </div>
               <div className="profile__row profile__row--3">
                 <label className="profile__form-field">
                   <span>City</span>

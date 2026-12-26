@@ -2,24 +2,24 @@
 @use '../styles/mixins' as *;
 
 .profile {
-  padding: $space-8 0 $space-16;
+  padding: $space-6 0 $space-16;
 
-  &__title { font-size: $fs-3xl; margin-bottom: $space-4; }
+  &__title { font-size: $fs-2xl; margin-bottom: $space-4; }
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: $space-6;
-    margin-top: $space-8;
+    margin-top: $space-5;
 
-    @media (min-width: $bp-md) { grid-template-columns: 1fr 1.5fr; }
+    @media (min-width: $bp-lg) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
   }
 
   &__card {
     background: $color-bg-card;
     border: 1px solid $color-border;
     border-radius: $radius-xl;
-    padding: $space-6;
+    padding: $space-5 $space-6;
   }
 
   &__section-title {
@@ -29,7 +29,7 @@
     display: flex;
     align-items: center;
     gap: $space-2;
-    margin-bottom: $space-6;
+    margin-bottom: $space-4;
     color: $color-text-primary;
   }
 
@@ -55,10 +55,12 @@
   &__value {
     font-size: $fs-base;
     color: $color-text-primary;
+    overflow-wrap: anywhere;
   }
 
   &__role-badge {
     display: inline-flex;
+    align-self: flex-start;
     align-items: center;
     gap: $space-1;
     padding: $space-1 $space-2;

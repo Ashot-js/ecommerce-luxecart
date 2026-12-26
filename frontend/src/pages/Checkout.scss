@@ -2,10 +2,10 @@
 @use '../styles/mixins' as *;
 
 .checkout {
-  padding: $space-8 0 $space-16;
+  padding: $space-6 0 $space-16;
 
   &__title {
-    font-size: $fs-3xl;
+    font-size: $fs-2xl;
     margin-bottom: $space-4;
   }
 
@@ -26,12 +26,12 @@
   // Grid
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); // a long product name must not widen the page
     gap: $space-8;
-    margin-top: $space-8;
+    margin-top: $space-5;
 
     @media (min-width: $bp-lg) {
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     }
   }
 
@@ -39,7 +39,6 @@
     font-family: $font-body;
     font-size: $fs-lg;
     font-weight: $fw-semibold;
-    margin-bottom: $space-6;
   }
 
   // Form
@@ -86,7 +85,7 @@
     background: $color-bg-card;
     border: 1px solid $color-border;
     border-radius: $radius-xl;
-    padding: $space-6;
+    padding: $space-5 $space-6;
     position: sticky;
     top: calc($header-height + $space-4);
   }
@@ -97,7 +96,10 @@
     gap: $space-3;
     max-height: 320px;
     overflow-y: auto;
-    margin-bottom: $space-4;
+    margin: $space-4 0 $space-3;
+
+    // The rest of the page takes 500px of the height, so that Place Order stays in the window.
+    @media (min-width: $bp-lg) { max-height: clamp(120px, 100vh - 500px, 320px); }
   }
 
   &__item {
@@ -106,22 +108,22 @@
     align-items: center;
 
     &-img {
-      width: 56px;
-      height: 56px;
+      width: 48px;
+      height: 48px;
       border-radius: $radius-md;
       object-fit: cover;
       flex-shrink: 0;
     }
 
     &-info { flex: 1; min-width: 0; }
-    &-name { font-size: $fs-sm; font-weight: $fw-medium; @include text-truncate(1); }
-    &-meta { font-size: $fs-xs; color: $color-text-muted; margin-top: 2px; }
-    &-price { font-size: $fs-sm; font-weight: $fw-semibold; color: $color-burgundy-light; flex-shrink: 0; }
+    &-name { margin: 0; font-size: $fs-sm; font-weight: $fw-medium; @include text-truncate(1); }
+    &-meta { margin: 2px 0 0; font-size: $fs-xs; color: $color-text-muted; }
+    &-price { margin: 0; font-size: $fs-sm; font-weight: $fw-semibold; color: $color-burgundy-light; flex-shrink: 0; }
   }
 
   &__totals {
     border-top: 1px solid $color-border;
-    padding-top: $space-4;
+    padding-top: $space-3;
     display: flex;
     flex-direction: column;
     gap: $space-2;
@@ -136,7 +138,7 @@
     &--grand {
       border-top: 1px solid $color-border;
       padding-top: $space-3;
-      margin-top: $space-2;
+      margin-top: $space-1;
       font-size: $fs-lg;
       font-weight: $fw-bold;
       color: $color-text-primary;
@@ -146,16 +148,16 @@
   &__submit {
     @include btn-primary;
     width: 100%;
-    padding: $space-4;
-    font-size: $fs-md;
-    margin-top: $space-6;
+    padding: $space-3 $space-4;
+    font-size: $fs-base;
+    margin-top: $space-4;
   }
 
   &__guarantees {
     display: flex;
     justify-content: center;
     gap: $space-4;
-    margin-top: $space-4;
+    margin-top: $space-3;
     font-size: $fs-xs;
     color: $color-text-muted;
 

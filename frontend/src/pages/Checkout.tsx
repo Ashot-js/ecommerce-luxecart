@@ -100,15 +100,16 @@ export default function Checkout() {
               <input type="tel" value={form.shipping_phone} onChange={(e) => update('shipping_phone', e.target.value)} />
             </label>
 
-            <label className="checkout__field">
-              <span>Address Line 1 *</span>
-              <input type="text" value={form.shipping_line1} onChange={(e) => update('shipping_line1', e.target.value)} required />
-            </label>
-
-            <label className="checkout__field">
-              <span>Address Line 2 (optional)</span>
-              <input type="text" value={form.shipping_line2} onChange={(e) => update('shipping_line2', e.target.value)} />
-            </label>
+            <div className="checkout__row">
+              <label className="checkout__field">
+                <span>Address Line 1 *</span>
+                <input type="text" value={form.shipping_line1} onChange={(e) => update('shipping_line1', e.target.value)} required />
+              </label>
+              <label className="checkout__field">
+                <span>Address Line 2 (optional)</span>
+                <input type="text" value={form.shipping_line2} onChange={(e) => update('shipping_line2', e.target.value)} />
+              </label>
+            </div>
 
             <div className="checkout__row checkout__row--3">
               <label className="checkout__field">
