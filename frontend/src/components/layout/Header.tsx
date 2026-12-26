@@ -19,7 +19,8 @@ export default function Header() {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useSelector((s: RootState) => s.auth);
   const { isMobileMenuOpen, searchQuery } = useSelector((s: RootState) => s.ui);
-  const { data: cartCount } = useGetCartCountQuery(undefined, { skip: !isAuthenticated });
+  // `data` would keep the previous person's count after a sign-out, `currentData` does not.
+  const { currentData: cartCount } = useGetCartCountQuery(undefined, { skip: !isAuthenticated });
   const [scrolled, setScrolled] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
 

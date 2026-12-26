@@ -1,9 +1,20 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
 import { setupListeners } from '@reduxjs/toolkit/query';
 import { api } from './api/baseApi';
-import authReducer from './slices/authSlice';
+import authReducer, { logout, setCredentials, suspendSession } from './slices/authSlice';
 import cartReducer from './slices/cartSlice';
 import uiReducer from './slices/uiSlice';
+
+// Orders and the cart stay in memory for a while. When somebody signs out, or another person signs in
+// after an expired session, all loaded data goes, so the next person never sees it.
+const session = createListenerMiddleware();
+session.startListening({
+  matcher: isAnyOf(logout, suspendSession, setCredentials),
+  effect: (_action, { dispatch, getOriginalState }) => {
+    const wasSignedIn = (getOriginalState() as RootState).auth.user !== null;
+    if (wasSignedIn) dispatch(api.util.resetApiState());
+  },
+});
 
 export const store = configureStore({
   reducer: {
@@ -13,7 +24,7 @@ export const store = configureStore({
     ui: uiReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(api.middleware),
+    getDefaultMiddleware().prepend(session.middleware).concat(api.middleware),
   devTools: import.meta.env.DEV,
 });
 
