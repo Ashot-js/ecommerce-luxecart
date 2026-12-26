@@ -132,12 +132,6 @@ const Login = () => {
             Create one
           </Link>
         </p>
-
-        <p className="login__register">
-          <Link to="/register" state={location.state} className="login__register-link">
-            Create an account
-          </Link>{' '}to start shopping.
-        </p>
       </motion.div>
     </div>
   );
