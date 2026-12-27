@@ -1,0 +1,138 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Login and registration look the same; each page adds only its own differences.
+@mixin auth-page {
+  min-height: calc(100vh - $header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+  background: $color-bg-primary;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    margin-bottom: $space-6;
+    color: $color-burgundy-light;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__logo-text {
+    font-family: $font-display;
+    font-size: $fs-2xl;
+    font-weight: $fw-bold;
+    color: $color-text-primary;
+    letter-spacing: 0.02em;
+  }
+
+  &__heading {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-semibold;
+    color: $color-text-primary;
+    text-align: center;
+    margin: 0 0 $space-2;
+  }
+
+  &__error {
+    background: rgba($color-error, 0.1);
+    border: 1px solid rgba($color-error, 0.3);
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    margin-bottom: $space-4;
+    color: $color-error;
+    font-size: $fs-sm;
+    text-align: center;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__label {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $color-text-secondary;
+  }
+
+  &__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__input-icon {
+    position: absolute;
+    left: $space-3;
+    color: $color-text-muted;
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  &__submit {
+    @include btn-primary;
+    width: 100%;
+    padding: $space-3 $space-6;
+    font-size: $fs-base;
+    gap: $space-2;
+    margin-top: $space-2;
+  }
+
+  &__spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba($color-text-primary, 0.3);
+    border-top-color: $color-text-primary;
+    border-radius: $radius-full;
+    animation: spin 0.6s linear infinite;
+  }
+
+  &__card {
+    width: 100%;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-lg;
+  }
+
+  &__subtitle {
+    font-size: $fs-sm;
+    color: $color-text-secondary;
+    text-align: center;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__input {
+    @include input-base;
+    padding-left: $space-10;
+  }
+}
+
+// The line under the form that leads to the other page.
+@mixin auth-switch {
+  text-align: center;
+  font-size: $fs-sm;
+  color: $color-text-secondary;
+
+  &-link {
+    color: $color-burgundy-light;
+    text-decoration: none;
+    font-weight: $fw-medium;
+    transition: color $transition-fast;
+
+    &:hover { color: $color-burgundy-glow; }
+  }
+}

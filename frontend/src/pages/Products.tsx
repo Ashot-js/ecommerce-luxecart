@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { motion } from 'framer-motion';
-import { Search, SlidersHorizontal, Star, ShoppingCart, AlertTriangle } from 'lucide-react';
+import { Search, SlidersHorizontal, ShoppingCart, AlertTriangle } from 'lucide-react';
 import { useGetProductsQuery, useGetCategoriesQuery } from '../store/api/productsApi';
 import { useAddToCart } from '../hooks/useAddToCart';
 import type { ProductFilters } from '../types';
 import { MOCK_PRODUCTS, MOCK_CATEGORIES } from '../data/mockData';
 import { PLACEHOLDER_IMAGE } from '../constants';
 import Select from '../components/Select';
+import Stars from '../components/Stars';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Products.scss';
 
@@ -190,14 +191,7 @@ export default function Products() {
                   </Link>
 
                   <div className="product-card__rating">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        size={14}
-                        fill={star <= (product.rating ?? 0) ? '#C41E3A' : 'none'}
-                        stroke={star <= (product.rating ?? 0) ? '#C41E3A' : '#6B6B6B'}
-                      />
-                    ))}
+                    <Stars rating={product.rating} size={14} />
                     <span>({product.review_count})</span>
                   </div>
 

@@ -1,0 +1,10 @@
+@use '../styles/variables' as *;
+
+.star {
+  color: $color-text-muted;
+
+  &--filled {
+    color: $color-accent;
+    fill: $color-accent;
+  }
+}

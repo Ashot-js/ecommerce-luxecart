@@ -290,3 +290,11 @@ img {
     border-radius: 50%;
   }
 }
+
+// ---- Order status: gives an element the colour of the status, the element decides where to use it ----
+@each $status, $color in $order-status-colors {
+  .order-status--#{$status} {
+    --status-color: #{$color};
+    --status-color-soft: #{rgba($color, 0.125)};
+  }
+}

@@ -14,11 +14,6 @@ const STATUS_STEPS: { status: OrderStatus; label: string; icon: React.ElementTyp
   { status: 'delivered', label: 'Delivered', icon: CheckCircle },
 ];
 
-const STATUS_COLOR: Record<OrderStatus, string> = {
-  pending: '#F39C12', processing: '#3498DB', shipped: '#9B59B6',
-  delivered: '#2ECC71', cancelled: '#E74C3C',
-};
-
 export default function Orders() {
   const { data, isLoading, isError, error, refetch } = useGetOrdersQuery();
   const orders = data?.data ?? [];
@@ -79,8 +74,7 @@ export default function Orders() {
                   </div>
                   <div className="orders__card-meta">
                     <span
-                      className="orders__status-badge"
-                      style={{ background: `${STATUS_COLOR[order.status]}20`, color: STATUS_COLOR[order.status] }}
+                      className={`orders__status-badge order-status--${order.status}`}
                     >
                       {getStatusIcon(order.status)} {order.status}
                     </span>

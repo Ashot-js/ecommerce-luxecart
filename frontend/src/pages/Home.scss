@@ -1,5 +1,6 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
+@use '../styles/product-card' as *;
 
 // ============================================================
 // HOME PAGE
@@ -196,10 +197,8 @@
 // ============================================================
 // PRODUCT CARD
 // ============================================================
-.product-card {
-  @include card;
-  display: flex;
-  flex-direction: column;
+.home .product-card {
+  @include product-card;
   border-radius: $radius-xl;
 
   &--skeleton {
@@ -208,23 +207,17 @@
 
   // ---- Image ----
   &__image-wrap {
-    position: relative;
     display: block;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
     background: $color-bg-secondary;
     text-decoration: none;
   }
 
   &__image {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     transition: transform 0.5s $transition-spring;
   }
 
-  &__image-wrap:hover &__image {
+  &__image-wrap:hover .product-card__image {
     transform: scale(1.08);
   }
 
@@ -241,7 +234,7 @@
     pointer-events: none;
   }
 
-  &:hover &__overlay {
+  &:hover .product-card__overlay {
     opacity: 1;
   }
 
@@ -264,11 +257,8 @@
 
   // ---- Body ----
   &__body {
-    display: flex;
-    flex-direction: column;
     gap: $space-3;
     padding: $space-3 $space-3 $space-4;
-    flex: 1;
 
     @include sm {
       padding: $space-4 $space-4 $space-5;
@@ -293,17 +283,9 @@
 
   &__name {
     font-family: $font-body;
-    font-size: $fs-sm;
     font-weight: $fw-medium;
-    color: $color-text-primary;
-    text-decoration: none;
     line-height: $line-height-tight;
-    @include text-truncate(2);
     transition: color $transition-fast;
-
-    &:hover {
-      color: $color-burgundy-light;
-    }
   }
 
   &__pricing {

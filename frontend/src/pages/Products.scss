@@ -1,5 +1,6 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
+@use '../styles/product-card' as *;
 
 .products-page {
   padding-bottom: $space-16;
@@ -176,27 +177,12 @@
   }
 }
 
-// Product Card (shared between Products and Home)
-.product-card {
-  @include card;
-  display: flex;
-  flex-direction: column;
+.products-page .product-card {
+  @include product-card;
 
-  &__image-wrap {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1;
-    background: $color-bg-surface;
-  }
-
-  &__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform $transition-slow;
-
-    .product-card:hover & { transform: scale(1.05); }
-  }
+  &__image-wrap { background: $color-bg-surface; }
+  &__image { transition: transform $transition-slow; }
+  &:hover .product-card__image { transform: scale(1.05); }
 
   &__sale-badge {
     position: absolute;
@@ -212,10 +198,7 @@
 
   &__body {
     padding: $space-4;
-    display: flex;
-    flex-direction: column;
     gap: $space-2;
-    flex: 1;
   }
 
   &__category {
@@ -228,13 +211,8 @@
   }
 
   &__name {
-    font-size: $fs-sm;
     font-weight: $fw-semibold;
-    color: $color-text-primary;
-    text-decoration: none;
-    @include text-truncate(2);
     line-height: 1.4;
-    &:hover { color: $color-burgundy-light; }
   }
 
   &__rating {

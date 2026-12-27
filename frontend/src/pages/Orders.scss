@@ -75,6 +75,8 @@
 
   // Status badge
   &__status-badge {
+    color: var(--status-color);
+    background: var(--status-color-soft);
     display: inline-flex;
     align-items: center;
     gap: $space-1;

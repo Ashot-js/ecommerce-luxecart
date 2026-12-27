@@ -82,7 +82,7 @@ export default function Dashboard() {
                     <td>{order.shipping_name}</td>
                     <td className="dashboard__muted">{new Date(order.created_at).toLocaleDateString()}</td>
                     <td>
-                      <span className={`dashboard__badge dashboard__badge--${order.status}`}>{order.status}</span>
+                      <span className={`dashboard__badge order-status--${order.status}`}>{order.status}</span>
                     </td>
                     <td className="dashboard__table-right dashboard__total">{money(order.total)}</td>
                   </tr>

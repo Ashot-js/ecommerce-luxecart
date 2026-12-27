@@ -28,6 +28,15 @@ $color-warning:        #F39C12;
 $color-error:          #E74C3C;
 $color-info:           #3498DB;
 
+// ---- Order status ----
+$order-status-colors: (
+  pending: $color-warning,
+  processing: $color-info,
+  shipped: #9B59B6,
+  delivered: $color-success,
+  cancelled: $color-error,
+);
+
 // ---- Functional color assignments ----
 $color-link:           $color-burgundy-light;
 $color-link-hover:     $color-burgundy-glow;

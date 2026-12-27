@@ -45,7 +45,11 @@
     transition: all $transition-fast;
 
     &:hover { border-color: $color-burgundy; color: $color-text-primary; }
-    &--active { border-color: $color-burgundy; background: $color-burgundy; color: white; }
+    &--active {
+      border-color: var(--status-color, #{$color-burgundy}); // "All" has no status colour
+      background: var(--status-color, #{$color-burgundy});
+      color: white;
+    }
   }
 
   &__list {
@@ -116,6 +120,8 @@
   }
 
   &__status {
+    color: var(--status-color);
+    background: var(--status-color-soft);
     padding: $space-1 $space-2;
     font-size: $fs-xs;
     font-weight: $fw-semibold;
@@ -183,27 +189,35 @@
     gap: $space-2;
 
     span { font-size: $fs-xs; color: $color-text-muted; }
+  }
 
-    &-btns {
-      display: flex;
-      gap: $space-2;
-      flex-wrap: wrap;
+  &__status-btns {
+    display: flex;
+    gap: $space-2;
+    flex-wrap: wrap;
 
-      button {
-        padding: $space-1 $space-3;
-        background: none;
-        border: 1px solid $color-border;
-        border-radius: $radius-full;
-        color: $color-text-secondary;
-        font-size: $fs-xs;
-        font-family: $font-body;
-        cursor: pointer;
-        text-transform: capitalize;
-        transition: all $transition-fast;
+    button {
+      padding: $space-1 $space-3;
+      background: none;
+      border: 1px solid $color-border;
+      border-radius: $radius-full;
+      color: $color-text-secondary;
+      font-size: $fs-xs;
+      font-family: $font-body;
+      cursor: pointer;
+      text-transform: capitalize;
+      transition: all $transition-fast;
 
-        &:hover:not(:disabled) { border-color: $color-burgundy; color: $color-text-primary; }
-        &:disabled { opacity: 0.5; cursor: default; }
-      }
+      &:hover:not(:disabled) { border-color: $color-burgundy; color: $color-text-primary; }
+      &:disabled { opacity: 0.5; cursor: default; }
     }
+  }
+
+  // The status the order has now; two classes, to win over the buttons above.
+  &__status-btns &__status-current:disabled {
+    border-color: var(--status-color);
+    background: var(--status-color);
+    color: white;
+    opacity: 1;
   }
 }

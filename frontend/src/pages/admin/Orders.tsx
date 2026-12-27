@@ -10,11 +10,6 @@ import './Orders.scss';
 
 const STATUSES: OrderStatus[] = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
 
-const STATUS_COLOR: Record<OrderStatus, string> = {
-  pending: '#F39C12', processing: '#3498DB', shipped: '#9B59B6',
-  delivered: '#2ECC71', cancelled: '#E74C3C',
-};
-
 export default function AdminOrders() {
   const [filter, setFilter] = useState<OrderStatus | 'all'>('all');
   const [search, setSearch] = useState('');
@@ -56,9 +51,8 @@ export default function AdminOrders() {
           {(['all', ...STATUSES] as const).map((s) => (
             <button
               key={s}
-              className={`admin-orders__filter-btn${filter === s ? ' admin-orders__filter-btn--active' : ''}`}
+              className={`admin-orders__filter-btn order-status--${s}${filter === s ? ' admin-orders__filter-btn--active' : ''}`}
               onClick={() => setFilter(s)}
-              style={s !== 'all' && filter === s ? { background: STATUS_COLOR[s], borderColor: STATUS_COLOR[s], color: '#fff' } : {}}
             >
               {s === 'all' ? 'All' : s}
             </button>
@@ -86,8 +80,7 @@ export default function AdminOrders() {
                 <span className="admin-orders__card-email">{order.shipping_email}</span>
               </div>
               <span
-                className="admin-orders__status"
-                style={{ background: `${STATUS_COLOR[order.status]}20`, color: STATUS_COLOR[order.status] }}
+                className={`admin-orders__status order-status--${order.status}`}
               >
                 {order.status}
               </span>
@@ -132,9 +125,9 @@ export default function AdminOrders() {
                       {STATUSES.map((s) => (
                         <button
                           key={s}
+                          className={order.status === s ? `admin-orders__status-current order-status--${s}` : undefined}
                           disabled={order.status === s || updating}
                           onClick={() => changeStatus(order.id, s)}
-                          style={order.status === s ? { background: STATUS_COLOR[s], color: '#fff', borderColor: STATUS_COLOR[s] } : {}}
                         >
                           {s}
                         </button>

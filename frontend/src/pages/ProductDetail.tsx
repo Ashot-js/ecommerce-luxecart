@@ -1,10 +1,11 @@
 import { useParams, Link } from 'react-router';
 import { motion } from 'framer-motion';
-import { Star, ShoppingCart, Minus, Plus, Truck, Shield, RotateCcw, ChevronLeft } from 'lucide-react';
+import { ShoppingCart, Minus, Plus, Truck, Shield, RotateCcw, ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
 import { useGetProductQuery } from '../store/api/productsApi';
 import { useAddToCart } from '../hooks/useAddToCart';
 import { PLACEHOLDER_IMAGE } from '../constants';
+import Stars from '../components/Stars';
 import LoadError from '../components/LoadError';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './ProductDetail.scss';
@@ -106,14 +107,7 @@ export default function ProductDetail() {
             <h1 className="product-detail__name">{product.name}</h1>
 
             <div className="product-detail__rating">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  size={16}
-                  fill={star <= (product.rating ?? 0) ? '#C41E3A' : 'none'}
-                  stroke={star <= (product.rating ?? 0) ? '#C41E3A' : '#6B6B6B'}
-                />
-              ))}
+              <Stars rating={product.rating} size={16} />
               <span>{product.rating?.toFixed(1) ?? '0.0'} ({product.review_count} reviews)</span>
             </div>
 
