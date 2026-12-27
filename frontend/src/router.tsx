@@ -1,22 +1,24 @@
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react';
 import { createBrowserRouter, ScrollRestoration } from 'react-router';
 import Layout from './components/layout/Layout';
 import { AuthInit, AuthGuard, AdminGuard, PageLoader } from './components/auth/Guards';
+import ErrorPage from './pages/ErrorPage'; // not lazy: it opens when page files do not
+import { lazyPage } from './utils/lazyPage';
 
-const Home = lazy(() => import('./pages/Home'));
-const Products = lazy(() => import('./pages/Products'));
-const ProductDetail = lazy(() => import('./pages/ProductDetail'));
-const Cart = lazy(() => import('./pages/Cart'));
-const Checkout = lazy(() => import('./pages/Checkout'));
-const Login = lazy(() => import('./pages/Login'));
-const Register = lazy(() => import('./pages/Register'));
-const Profile = lazy(() => import('./pages/Profile'));
-const Orders = lazy(() => import('./pages/Orders'));
+const Home = lazyPage(() => import('./pages/Home'));
+const Products = lazyPage(() => import('./pages/Products'));
+const ProductDetail = lazyPage(() => import('./pages/ProductDetail'));
+const Cart = lazyPage(() => import('./pages/Cart'));
+const Checkout = lazyPage(() => import('./pages/Checkout'));
+const Login = lazyPage(() => import('./pages/Login'));
+const Register = lazyPage(() => import('./pages/Register'));
+const Profile = lazyPage(() => import('./pages/Profile'));
+const Orders = lazyPage(() => import('./pages/Orders'));
 
-const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
-const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
-const AdminProducts = lazy(() => import('./pages/admin/Products'));
-const AdminOrders = lazy(() => import('./pages/admin/Orders'));
+const AdminLayout = lazyPage(() => import('./pages/admin/AdminLayout'));
+const AdminDashboard = lazyPage(() => import('./pages/admin/Dashboard'));
+const AdminProducts = lazyPage(() => import('./pages/admin/Products'));
+const AdminOrders = lazyPage(() => import('./pages/admin/Orders'));
 
 const page = (el: React.ReactNode) => <Suspense fallback={<PageLoader />}>{el}</Suspense>;
 
@@ -36,6 +38,7 @@ export const router = createBrowserRouter([
         {scrollPosition}
       </AuthInit>
     ),
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: page(<Home />) },
       { path: 'products', element: page(<Products />) },
@@ -61,6 +64,7 @@ export const router = createBrowserRouter([
         {scrollPosition}
       </AuthInit>
     ),
+    errorElement: <ErrorPage />,
     children: [
       {
         element: page(<AdminLayout />),
