@@ -290,6 +290,24 @@ INSERT INTO products (name, slug, description, price, compare_price, stock, cate
     (SELECT id FROM categories WHERE slug = 'books'),
     'https://images.unsplash.com/photo-1589998059171-988d887df646?w=600',
     false, 0, 0
+  ),
+  (
+    'Scented Soy Candle',
+    'scented-soy-candle',
+    'Hand-poured soy wax candle in a glass jar with notes of cedar, vanilla and sandalwood. Burns for up to 45 hours.',
+    19.99, 26.99, 110,
+    (SELECT id FROM categories WHERE slug = 'home-garden'),
+    'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600',
+    false, 0, 0
+  ),
+  (
+    'Succulent in Ceramic Pot',
+    'succulent-in-ceramic-pot',
+    'Easy-care haworthia in a mint ceramic pot. Needs a bright windowsill and a little water twice a month.',
+    24.99, null, 60,
+    (SELECT id FROM categories WHERE slug = 'home-garden'),
+    'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600',
+    false, 0, 0
   );
 
 -- ============================================================
