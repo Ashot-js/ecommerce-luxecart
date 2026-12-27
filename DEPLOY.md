@@ -53,3 +53,8 @@ API_BASE=https://luxecart-api-wxmk.onrender.com/api npm run smoke
 
 Проверка создаёт двух тестовых пользователей (`smoke-…@example.com`, `admin-…@example.com`) и один заказ —
 удалите их после (пользователи удаляются вместе с заказами).
+
+## Защитные заголовки сайта
+
+Они заданы в `firebase.json` (Content-Security-Policy и другие). Если адрес API или шрифтов изменится,
+добавьте новый адрес в `connect-src`, `style-src` или `font-src`, иначе браузер заблокирует запросы.
