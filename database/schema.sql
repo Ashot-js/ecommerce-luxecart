@@ -225,7 +225,7 @@ INSERT INTO products (name, slug, description, price, compare_price, stock, cate
     'Single-cable docking station with dual 4K HDMI, 100W pass-through charging, 3 USB-A, SD card reader, and gigabit ethernet.',
     79.99, 99.99, 65,
     (SELECT id FROM categories WHERE slug = 'electronics'),
-    'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600',
+    'https://images.unsplash.com/photo-1616578273577-5d54546f4dec?w=600',
     false, 4.6, 89
   ),
   (
@@ -243,7 +243,7 @@ INSERT INTO products (name, slug, description, price, compare_price, stock, cate
     'Voice-controlled floor lamp with 16M colors, tunable white, and sunset timer. Works with Alexa, Google Home, and Apple HomeKit.',
     119.99, null, 35,
     (SELECT id FROM categories WHERE slug = 'home-garden'),
-    'https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=600',
+    'https://images.unsplash.com/photo-1780571189324-326018f0dfac?w=600',
     false, 4.8, 53
   ),
   (

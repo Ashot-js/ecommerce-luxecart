@@ -41,7 +41,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: 'p5', name: 'USB-C Universal Dock', slug: 'usb-c-universal-dock',
     description: 'Single-cable docking station with dual 4K HDMI.',
     price: 79.99, compare_price: 99.99, stock: 65, category_id: 'cat-1', category_name: 'Electronics', category_slug: 'electronics',
-    image_url: 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600', images: [],
+    image_url: 'https://images.unsplash.com/photo-1616578273577-5d54546f4dec?w=600', images: [],
     featured: false, active: true, rating: 4.6, review_count: 89, created_at: '', updated_at: '',
   },
   {
@@ -55,7 +55,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: 'p7', name: 'Smart LED Floor Lamp', slug: 'smart-led-floor-lamp',
     description: 'Voice-controlled floor lamp with 16M colors.',
     price: 119.99, compare_price: null, stock: 35, category_id: 'cat-3', category_name: 'Home & Garden', category_slug: 'home-garden',
-    image_url: 'https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=600', images: [],
+    image_url: 'https://images.unsplash.com/photo-1780571189324-326018f0dfac?w=600', images: [],
     featured: false, active: true, rating: 4.8, review_count: 53, created_at: '', updated_at: '',
   },
   {
