@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Github, Twitter } from 'lucide-react';
+import { Github } from 'lucide-react';
 import './Footer.scss';
 
 export default function Footer() {
@@ -53,7 +53,6 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} LuxeCart. All rights reserved.
           </p>
           <div className="footer__socials">
-            <a href="https://twitter.com/luxecart" className="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><Twitter size={18} /></a>
             <a href="https://github.com/Ashot-js/ecommerce-luxecart" className="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Github size={18} /></a>
           </div>
         </div>
