@@ -308,6 +308,60 @@ INSERT INTO products (name, slug, description, price, compare_price, stock, cate
     (SELECT id FROM categories WHERE slug = 'home-garden'),
     'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600',
     false, 0, 0
+  ),
+  (
+    'Minimalist Smart Watch',
+    'minimalist-smart-watch',
+    'Slim smart watch with a round display, heart-rate and sleep tracking, and a soft silicone strap. Up to 7 days on one charge.',
+    179.99, 219.99, 75,
+    (SELECT id FROM categories WHERE slug = 'electronics'),
+    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600',
+    false, 0, 0
+  ),
+  (
+    'Wireless Comfort Mouse',
+    'wireless-comfort-mouse',
+    'Quiet wireless mouse shaped for a relaxed grip. Precise optical sensor and up to 12 months on a single battery.',
+    34.99, null, 140,
+    (SELECT id FROM categories WHERE slug = 'electronics'),
+    'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600',
+    false, 0, 0
+  ),
+  (
+    'Lightweight Bomber Jacket',
+    'lightweight-bomber-jacket',
+    'Water-resistant bomber jacket in warm terracotta with ribbed cuffs, a full zip and two side pockets.',
+    119.99, 149.99, 60,
+    (SELECT id FROM categories WHERE slug = 'clothing'),
+    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600',
+    false, 0, 0
+  ),
+  (
+    'Heavyweight Cotton Hoodie',
+    'heavyweight-cotton-hoodie',
+    'Soft fleece-lined hoodie in heather grey. Heavy organic cotton, a double-lined hood and a relaxed fit.',
+    64.99, null, 130,
+    (SELECT id FROM categories WHERE slug = 'clothing'),
+    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600',
+    false, 0, 0
+  ),
+  (
+    'Insulated Steel Water Bottle',
+    'insulated-steel-water-bottle',
+    'Double-wall 500ml bottle that keeps drinks cold for 24 hours and hot for 12. Leakproof cap, BPA-free.',
+    29.99, null, 180,
+    (SELECT id FROM categories WHERE slug = 'sports'),
+    'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600',
+    false, 0, 0
+  ),
+  (
+    'Rubber Hex Dumbbells 2 x 5 kg',
+    'rubber-hex-dumbbells-2x5kg',
+    'A pair of 5 kg dumbbells with textured steel grips. The rubber hex heads do not roll and are gentle on the floor.',
+    54.99, 69.99, 85,
+    (SELECT id FROM categories WHERE slug = 'sports'),
+    'https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=600',
+    false, 0, 0
   );
 
 -- ============================================================
