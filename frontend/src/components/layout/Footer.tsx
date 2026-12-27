@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Github, Twitter, Mail } from 'lucide-react';
+import { Github, Twitter } from 'lucide-react';
 import './Footer.scss';
 
 export default function Footer() {
@@ -41,12 +41,9 @@ export default function Footer() {
           {/* Support */}
           <div className="footer__links">
             <h4 className="footer__heading">Support</h4>
-            <a href="mailto:support@luxecart.com" className="footer__link">
-              <Mail size={14} /> support@luxecart.com
-            </a>
-            <a href="https://help.luxecart.com" className="footer__link" target="_blank" rel="noopener noreferrer">Help Center</a>
-            <a href="https://help.luxecart.com/shipping" className="footer__link" target="_blank" rel="noopener noreferrer">Shipping Info</a>
-            <a href="https://help.luxecart.com/returns" className="footer__link" target="_blank" rel="noopener noreferrer">Returns</a>
+            <Link to="/orders" className="footer__link">My Orders</Link>
+            <Link to="/cart" className="footer__link">Shopping Cart</Link>
+            <Link to="/profile" className="footer__link">My Profile</Link>
           </div>
         </div>
 
@@ -58,7 +55,6 @@ export default function Footer() {
           <div className="footer__socials">
             <a href="https://twitter.com/luxecart" className="footer__social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><Twitter size={18} /></a>
             <a href="https://github.com/Ashot-js/ecommerce-luxecart" className="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Github size={18} /></a>
-            <a href="mailto:support@luxecart.com" className="footer__social-link" aria-label="Email"><Mail size={18} /></a>
           </div>
         </div>
       </div>
