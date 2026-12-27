@@ -1,5 +1,6 @@
 import pg, { Pool } from 'pg';
 import type { QueryParam } from '../types.js';
+import { databaseTls } from './tls.js';
 
 // NUMERIC (prices, totals) arrives as a string by default; the API returns numbers.
 pg.types.setTypeParser(pg.types.builtins.NUMERIC, parseFloat);
@@ -13,11 +14,9 @@ function getPool(): Pool {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is not set');
 
-  const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
   pool = new Pool({
     connectionString: url,
-    // Hosted Postgres (Neon / Supabase) requires TLS; a local dev database usually has none.
-    ssl: isLocal ? false : { rejectUnauthorized: false },
+    ssl: databaseTls(url),
     max: 10,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 10_000,

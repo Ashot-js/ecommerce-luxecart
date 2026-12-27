@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { query, transaction } from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { validate, validateQuery, uuidParam } from '../middleware/validate.js';
+import { ORDER_WITH_ITEMS } from './orders.js';
 import { PRODUCT_COLUMNS } from './products.js';
 import type { Product, Category, Order, OrderStatus, AdminStats, QueryParam } from '../types.js';
 
@@ -13,23 +14,34 @@ router.use(authenticate, requireAdmin);
 const ORDER_STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as const;
 const LOW_STOCK = 5;
 
-const productSchema = z.object({
+const productFields = z.object({
   name: z.string().trim().min(1).max(255),
   slug: z.string().trim().min(1).max(300).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, digits and dashes'),
-  description: z.string().max(5000).default(''),
+  description: z.string().max(5000),
   price: z.number().min(0).max(99_999_999),
-  compare_price: z.number().min(0).max(99_999_999).nullable().default(null),
+  compare_price: z.number().min(0).max(99_999_999).nullable(),
   stock: z.number().int().min(0).max(1_000_000),
-  category_id: z.string().uuid().nullable().default(null),
-  image_url: z.string().url().max(2000).nullable().default(null),
-  images: z.array(z.string().url().max(2000)).max(10).default([]),
-  featured: z.boolean().default(false),
-  active: z.boolean().default(true),
+  category_id: z.string().uuid().nullable(),
+  image_url: z.string().url().max(2000).nullable(),
+  images: z.array(z.string().url().max(2000)).max(10),
+  featured: z.boolean(),
+  active: z.boolean(),
+});
+const { description, compare_price, category_id, image_url, images, featured, active } = productFields.shape;
+// Defaults belong to a new product only: zod 4 would also fill them into a partial update and wipe the product.
+const productSchema = productFields.extend({
+  description: description.default(''),
+  compare_price: compare_price.default(null),
+  category_id: category_id.default(null),
+  image_url: image_url.default(null),
+  images: images.default([]),
+  featured: featured.default(false),
+  active: active.default(true),
 });
 // Partial update: only the fields that were sent change.
-const productPatchSchema = productSchema.partial().refine((p) => Object.keys(p).length > 0, 'Nothing to update');
+const productPatchSchema = productFields.partial().refine((p) => Object.keys(p).length > 0, 'Nothing to update');
 type ProductInput = z.infer<typeof productSchema>;
-const PRODUCT_FIELDS = Object.keys(productSchema.shape) as (keyof ProductInput)[];
+const PRODUCT_FIELDS = Object.keys(productFields.shape) as (keyof ProductInput)[];
 
 const listQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(10_000).default(1),
@@ -48,17 +60,6 @@ const productValue =(field: keyof ProductInput, value: unknown): QueryParam =>
 function isUniqueViolation(err: unknown): boolean {
   return typeof err === 'object' && err !== null && (err as { code?: string }).code === '23505';
 }
-
-// Order rows with their items as a JSON array, so the admin list needs one query.
-const ORDER_WITH_ITEMS = `
-  SELECT o.*,
-         COALESCE(
-           (SELECT json_agg(json_build_object(
-              'id', oi.id, 'product_id', oi.product_id, 'name', oi.name,
-              'price', oi.price, 'quantity', oi.quantity, 'image_url', oi.image_url))
-            FROM order_items oi WHERE oi.order_id = o.id),
-           '[]') AS items
-  FROM orders o`;
 
 // GET /api/admin/stats
 router.get('/stats', async (_req, res: Response) => {

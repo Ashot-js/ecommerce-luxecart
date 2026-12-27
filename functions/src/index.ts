@@ -2,8 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import { rateLimit } from 'express-rate-limit';
 import { query } from './config/database.js';
+import { limitPerVisitor } from './middleware/rateLimit.js';
 import authRoutes from './routes/auth.js';
 import productRoutes from './routes/products.js';
 import cartRoutes from './routes/cart.js';
@@ -12,7 +12,7 @@ import adminRoutes from './routes/admin.js';
 
 const app = express();
 
-// Render terminates TLS in front of the app; trust one proxy hop so req.ip is the client.
+// Render terminates TLS in front of the app.
 app.set('trust proxy', 1);
 
 // CLIENT_URL: comma-separated list of allowed frontend origins.
@@ -23,7 +23,7 @@ const allowedOrigins = (process.env.CLIENT_URL || 'https://ecommerce-luxecart.we
 app.use(helmet());
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '100kb' }));
-app.use('/api', rateLimit({ windowMs: 60_000, limit: 300 }));
+app.use('/api', limitPerVisitor({ windowMs: 60_000, limit: 300 }));
 
 app.get('/api/health', async (_req, res) => {
   try {

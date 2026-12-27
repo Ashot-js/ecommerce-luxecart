@@ -52,6 +52,6 @@ npm run dev                 # http://localhost:5173, /api проксируетс
 |---------|-----------|
 | `npm run db:setup` | создаёт таблицы и товары в пустой базе |
 | `npm run make-admin -- email@example.com` | делает зарегистрированного пользователя администратором |
-| `npm run smoke` | проверка всего API (42 шага); `API_BASE=https://.../api` — проверить живой сервер |
+| `npm run smoke` | проверка всего API (43 шага); `API_BASE=https://.../api` — проверить живой сервер |
 
 Выкладка — см. [DEPLOY.md](DEPLOY.md).

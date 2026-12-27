@@ -1,16 +1,16 @@
 import { Router, type Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { rateLimit } from 'express-rate-limit';
 import { query } from '../config/database.js';
 import { authenticate, signToken, type AuthRequest } from '../middleware/auth.js';
+import { limitPerVisitor } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import type { User, SafeUser, AuthResponse } from '../types.js';
 
 const router = Router();
 
-// Slows down password guessing: 10 login/register attempts per IP per 15 minutes.
-const authLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 10, skipSuccessfulRequests: true });
+// Slows down password guessing: 10 failed login/register attempts per visitor per 15 minutes.
+const authLimiter = limitPerVisitor({ windowMs: 15 * 60_000, limit: 10, skipSuccessfulRequests: true });
 
 // The site shows these messages to visitors as they are.
 const email = z

@@ -3,6 +3,7 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import pg from 'pg';
+import { databaseTls } from '../lib/config/tls.js';
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -10,8 +11,7 @@ if (!url) {
   process.exit(1);
 }
 
-const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-const client = new pg.Client({ connectionString: url, ssl: isLocal ? false : { rejectUnauthorized: false } });
+const client = new pg.Client({ connectionString: url, ssl: databaseTls(url) });
 const sql = fs.readFileSync(new URL('../../database/schema.sql', import.meta.url), 'utf8');
 
 await client.connect();

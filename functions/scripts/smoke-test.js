@@ -3,6 +3,7 @@
 // Creates two throwaway users and one order; the second user is made admin directly in the DB.
 import 'dotenv/config';
 import pg from 'pg';
+import { databaseTls } from '../lib/config/tls.js';
 
 const API = process.env.API_BASE || `http://localhost:${process.env.PORT || 5000}/api`;
 let failed = 0;
@@ -76,14 +77,19 @@ const after = (await call('GET', `/products/${product.slug}`)).json.data;
 check('stock decremented', after.stock === product.stock - 1);
 check('cart cleared', (await call('GET', '/cart/count', { token })).json.count === 0);
 check('empty cart order 400', (await call('POST', '/orders', { token, body: shipping })).status === 400);
-check('my orders', (await call('GET', '/orders', { token })).json.data.length === 1);
+const mine = (await call('GET', '/orders', { token })).json.data;
+check('my orders with items', mine.length === 1 && mine[0].items.length === 1);
+await call('POST', '/cart', { token, body: { product_id: product.id, quantity: 1 } });
+const twice = await Promise.all([1, 2].map(() => call('POST', '/orders', { token, body: shipping })));
+check('one cart, two simultaneous orders: only one is made', twice.map((r) => r.status).sort().join() === '201,400');
+const extra = twice.find((r) => r.status === 201).json.data;
 check('order detail', (await call('GET', `/orders/${order.json.data.id}`, { token })).json.data.items.length === 1);
 
 // ---- Admin ----
 check('customer not admin 403', (await call('GET', '/admin/stats', { token })).status === 403);
 const admin = { ...customer, email: `admin-${stamp}@example.com` };
 const adminToken = (await call('POST', '/auth/register', { body: admin })).json.token;
-const db = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.DATABASE_URL) ? false : { rejectUnauthorized: false } });
+const db = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: databaseTls(process.env.DATABASE_URL) });
 await db.connect();
 await db.query("UPDATE users SET role = 'admin' WHERE email = $1", [admin.email]);
 await db.end();
@@ -93,10 +99,13 @@ check('admin stats', stats.status === 200 && stats.json.data.total_orders >= 1 &
 const aprods = await call('GET', '/admin/products?limit=100', { token: adminToken });
 check('admin products', aprods.json.data.length > 0);
 const patched = await call('PATCH', `/admin/products/${product.id}`, { token: adminToken, body: { price: 12.5 } });
-check('admin patch price', patched.json.data.price === 12.5 && patched.json.data.name === product.name);
+const { price: _p, stock: _s, updated_at: _u, ...others } = product;
+check('admin patch price changes nothing else', patched.json.data.price === 12.5
+  && Object.keys(patched.json.data).every((k) => !(k in others) || JSON.stringify(patched.json.data[k]) === JSON.stringify(others[k])));
 await call('PATCH', `/admin/products/${product.id}`, { token: adminToken, body: { price: product.price } });
 const aorders = await call('GET', '/admin/orders?search=Smoke', { token: adminToken });
 check('admin orders with items', aorders.json.data.some((o) => o.id === order.json.data.id && o.items.length === 1));
+await call('PATCH', `/admin/orders/${extra.id}/status`, { token: adminToken, body: { status: 'cancelled' } });
 const cancel = await call('PATCH', `/admin/orders/${order.json.data.id}/status`, { token: adminToken, body: { status: 'cancelled' } });
 check('cancel order', cancel.json.data.status === 'cancelled');
 check('cancel restocks', (await call('GET', `/products/${product.slug}`)).json.data.stock === product.stock);

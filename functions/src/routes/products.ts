@@ -76,14 +76,15 @@ router.get('/', validateQuery(productQuerySchema), async (_req, res: Response) =
   res.json(response);
 });
 
-// GET /api/products/featured
+// GET /api/products/featured: whole rows of four, so the home page has no empty places.
+// When there are not enough featured products, the best rated ones follow them.
 router.get('/featured', async (_req, res: Response) => {
   const { rows } = await query<Product>(
     `SELECT ${PRODUCT_COLUMNS}
      FROM products p LEFT JOIN categories c ON p.category_id = c.id
-     WHERE p.featured = true AND p.active = true
-     ORDER BY p.rating DESC
-     LIMIT 8`,
+     WHERE p.active = true
+     ORDER BY p.featured DESC, p.rating DESC, p.id
+     LIMIT (SELECT CASE WHEN COUNT(*) > 4 THEN 8 ELSE 4 END FROM products WHERE featured AND active)`,
   );
   res.json({ data: rows });
 });

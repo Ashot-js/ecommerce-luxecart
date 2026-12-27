@@ -29,12 +29,23 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 class CheckoutError extends Error {}
 
+// Order rows with their items as a JSON array, so a list of orders needs one query.
+export const ORDER_WITH_ITEMS = `
+  SELECT o.*,
+         COALESCE(
+           (SELECT json_agg(json_build_object(
+              'id', oi.id, 'product_id', oi.product_id, 'name', oi.name,
+              'price', oi.price, 'quantity', oi.quantity, 'image_url', oi.image_url))
+            FROM order_items oi WHERE oi.order_id = o.id),
+           '[]') AS items
+  FROM orders o`;
+
 router.use(authenticate);
 
 // GET /api/orders
 router.get('/', async (req: AuthRequest, res: Response) => {
   const { rows } = await query<Order>(
-    'SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50',
+    `${ORDER_WITH_ITEMS} WHERE o.user_id = $1 ORDER BY o.created_at DESC LIMIT 50`,
     [req.user!.id],
   );
   res.json({ data: rows });
@@ -53,8 +64,8 @@ router.get('/:orderId', uuidParam('orderId'), async (req: AuthRequest, res: Resp
 });
 
 // POST /api/orders: turns the cart into an order.
-// Everything runs in one transaction with the product rows locked, so two
-// simultaneous checkouts cannot both buy the last item.
+// Everything runs in one transaction with the cart and product rows locked, so two simultaneous
+// checkouts cannot order the same cart twice or both buy the last item.
 router.post('/', validate(createOrderSchema), async (req: AuthRequest, res: Response) => {
   const input = req.body as z.infer<typeof createOrderSchema>;
   const userId = req.user!.id;
@@ -71,7 +82,7 @@ router.post('/', validate(createOrderSchema), async (req: AuthRequest, res: Resp
          JOIN products p ON ci.product_id = p.id
          WHERE ci.user_id = $1
          ORDER BY p.id
-         FOR UPDATE OF p`,
+         FOR UPDATE OF ci, p`,
         [userId],
       );
 

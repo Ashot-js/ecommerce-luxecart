@@ -11,9 +11,9 @@
     "build": "tsc",
     "start": "node lib/index.js",
     "dev": "tsc --watch --preserveWatchOutput & node --watch lib/index.js",
-    "db:setup": "node scripts/db-setup.js",
-    "make-admin": "node scripts/make-admin.js",
-    "smoke": "node scripts/smoke-test.js"
+    "db:setup": "npm run build && node scripts/db-setup.js",
+    "make-admin": "npm run build && node scripts/make-admin.js",
+    "smoke": "npm run build && node scripts/smoke-test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

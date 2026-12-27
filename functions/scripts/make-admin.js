@@ -2,6 +2,7 @@
 // Usage: DATABASE_URL=postgresql://... npm run make-admin -- user@example.com
 import 'dotenv/config';
 import pg from 'pg';
+import { databaseTls } from '../lib/config/tls.js';
 
 const url = process.env.DATABASE_URL;
 const email = process.argv[2]?.trim().toLowerCase();
@@ -10,8 +11,7 @@ if (!url || !email) {
   process.exit(1);
 }
 
-const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-const client = new pg.Client({ connectionString: url, ssl: isLocal ? false : { rejectUnauthorized: false } });
+const client = new pg.Client({ connectionString: url, ssl: databaseTls(url) });
 
 await client.connect();
 try {
