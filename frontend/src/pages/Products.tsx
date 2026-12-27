@@ -51,6 +51,7 @@ export default function Products() {
 
   const products = isError ? mockFiltered : (data?.data ?? []);
   const categories = catError ? MOCK_CATEGORIES : (categoriesData?.data ?? []);
+  const total = isError ? mockFiltered.length : (data?.total ?? 0);
   const totalPages = isError ? Math.ceil(mockFiltered.length / 12) : (data?.totalPages ?? 1);
   const isOffline = isError || catError;
 
@@ -78,46 +79,44 @@ export default function Products() {
       )}
       {!isOffline && isFetching && <ServerWakingBanner />}
 
-      {/* Header */}
+      {/* Title and tools: one row on a laptop, the title above the tools on a phone */}
       <section className="products-page__header">
-        <div className="container">
-          <h1 className="products-page__title">
-            {featured ? 'Featured Products' : searchQuery ? `Search: "${searchQuery}"` : category ? categories.find(c => c.slug === category)?.name || 'Products' : 'Shop All Products'}
-          </h1>
-          <div className="divider-accent" />
-          <div className="products-page__summary">
+        <div className="products-page__bar container">
+          <div className="products-page__heading">
+            <h1 className="products-page__title">
+              {featured ? 'Featured Products' : searchQuery ? `Search: "${searchQuery}"` : category ? categories.find(c => c.slug === category)?.name || 'Products' : 'Shop All Products'}
+            </h1>
             <p className="products-page__subtitle">
-              {products.length} products
+              {total} products
             </p>
             {(category || featured || searchQuery) && (
               <button className="products-page__clear-filters" onClick={() => setSearchParams({})}>
-                Clear Filters
+                Clear<span className="products-page__clear-rest"> Filters</span>
               </button>
             )}
           </div>
+
+          <div className="products-page__toolbar">
+            <form className="products-page__search" onSubmit={handleSearch}>
+              <Search size={18} />
+              <input
+                type="text" placeholder="Search..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </form>
+
+            <button
+              className="products-page__filter-toggle"
+              onClick={() => setShowFilters(!showFilters)}
+            >
+              <SlidersHorizontal size={16} /> Filters
+            </button>
+
+            <Select label="Sort by" value={sortBy} options={SORTING} onChange={(value) => updateFilter('sort_by', value)} />
+          </div>
         </div>
       </section>
-
-      {/* Filters */}
-      <div className="products-page__toolbar container">
-        <form className="products-page__search" onSubmit={handleSearch}>
-          <Search size={18} />
-          <input
-            type="text" placeholder="Search..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </form>
-
-        <button
-          className="products-page__filter-toggle"
-          onClick={() => setShowFilters(!showFilters)}
-        >
-          <SlidersHorizontal size={16} /> Filters
-        </button>
-
-        <Select label="Sort by" value={sortBy} options={SORTING} onChange={(value) => updateFilter('sort_by', value)} />
-      </div>
 
       <div className="products-page__body container">
         {/* Filter sidebar */}

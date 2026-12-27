@@ -6,28 +6,39 @@
   padding-bottom: $space-16;
 
   &__header {
-    padding: $space-4 0 $space-1;
-    text-align: center;
+    padding: $space-3 0;
     background: linear-gradient(180deg, rgba($color-burgundy, 0.08) 0%, transparent 100%);
+  }
 
-    .divider-accent { margin: $space-2 auto; }
+  // On a laptop the title and the tools share one row, so the first products are whole on the screen.
+  // The tools stand exactly above the third and the fourth product.
+  &__bar {
+    display: grid;
+    align-items: center;
+    gap: $space-3 $space-6;
+
+    @include lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  // Always one line: the page does not move when Clear Filters appears.
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    min-width: 0;
+
+    @include sm { gap: $space-3; }
   }
 
   &__title {
-    font-size: $fs-2xl;
-    margin-bottom: 0;
-  }
-
-  // The number of products and Clear Filters share one row, so the products start higher.
-  &__summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: $space-3;
-    min-height: 28px; // the height of the button, so the page does not move when it appears
+    margin: 0;
+    font-size: clamp(#{$fs-base}, 5.5vw, #{$fs-2xl});
+    line-height: 1.35; // room for the tails of the letters, the line is cut at its edges
+    @include text-truncate(1);
   }
 
   &__subtitle {
+    flex-shrink: 0;
     margin: 0;
     color: $color-text-muted;
     font-size: $fs-sm;
@@ -35,8 +46,19 @@
 
   &__clear-filters {
     @include btn-outline;
-    padding: $space-1 $space-3;
+    flex-shrink: 0;
+    gap: 0.28em; // an ordinary space between the two words
+    padding: $space-2; // enough for a finger
     font-size: $fs-xs;
+
+    @include sm { padding: $space-1 $space-3; }
+  }
+
+  // A phone has room for the short "Clear" only.
+  &__clear-rest {
+    display: none;
+
+    @include sm { display: inline; }
   }
 
   // Toolbar: on a phone the search takes the first row, Filters and sorting share the second one
@@ -45,7 +67,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(170px, 1fr); // 170px hold the longest sorting
     grid-auto-rows: 44px;
     gap: $space-3;
-    padding-block: $space-2 $space-3;
 
     @include sm {
       grid-template-columns: minmax(0, 1fr) auto 180px;
@@ -189,7 +210,12 @@
 .products-page .product-card {
   @include product-card;
 
-  &__image-wrap { background: $color-bg-surface; }
+  &__image-wrap {
+    background: $color-bg-surface;
+
+    @include lg { aspect-ratio: 4 / 3; } // the whole first row fits a laptop screen, the button included
+  }
+
   &__image { transition: transform $transition-slow; }
   &:hover .product-card__image { transform: scale(1.05); }
 
