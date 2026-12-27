@@ -14,6 +14,8 @@ export const PRODUCT_COLUMNS = `
   p.created_at, p.updated_at,
   c.name AS category_name, c.slug AS category_slug`;
 
+// Products can share a price, a rating or a creation time. The list adds the id after these,
+// otherwise one page repeats a product of another page and some product is never shown.
 const SORTS = {
   price_asc: 'p.price ASC',
   price_desc: 'p.price DESC',
@@ -59,7 +61,7 @@ router.get('/', validateQuery(productQuerySchema), async (_req, res: Response) =
     query<{ count: string }>(`SELECT COUNT(*) AS count ${from}`, params),
     query<Product>(
       `SELECT ${PRODUCT_COLUMNS} ${from}
-       ORDER BY ${SORTS[f.sort_by]}
+       ORDER BY ${SORTS[f.sort_by]}, p.id
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, f.limit, offset],
     ),

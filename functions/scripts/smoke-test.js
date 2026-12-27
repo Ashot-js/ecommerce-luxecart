@@ -29,6 +29,13 @@ check('health', (await call('GET', '/health')).status === 200);
 const list = await call('GET', '/products?limit=5&sort_by=price_asc');
 check('products list', list.status === 200 && list.json.data.length === 5 && typeof list.json.data[0].price === 'number');
 check('products sorted', list.json.data.every((p, i, a) => i === 0 || a[i - 1].price <= p.price));
+const paged = [];
+for (let page = 1, last = 1; page <= last; page++) {
+  const { json } = await call('GET', `/products?limit=5&page=${page}`);
+  last = json.totalPages;
+  paged.push(...json.data.map((p) => p.id));
+}
+check('pages repeat no product', new Set(paged).size === list.json.total, `${new Set(paged).size} of ${list.json.total}`);
 check('search escapes %', (await call('GET', '/products?search=%25%25')).json.data.length === 0);
 check('bad sort rejected', (await call('GET', '/products?sort_by=price;drop')).status === 400);
 check('featured', (await call('GET', '/products/featured')).json.data.length > 0);

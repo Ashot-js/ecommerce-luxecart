@@ -102,7 +102,7 @@ router.get('/products', validateQuery(listQuerySchema), async (_req, res: Respon
   const from = `FROM products p LEFT JOIN categories c ON p.category_id = c.id ${where}`;
   const [rows, count] = await Promise.all([
     query<Product>(
-      `SELECT ${PRODUCT_COLUMNS} ${from} ORDER BY p.created_at DESC
+      `SELECT ${PRODUCT_COLUMNS} ${from} ORDER BY p.created_at DESC, p.id
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, limit, (page - 1) * limit],
     ),
