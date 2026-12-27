@@ -254,6 +254,42 @@ INSERT INTO products (name, slug, description, price, compare_price, stock, cate
     (SELECT id FROM categories WHERE slug = 'sports'),
     'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=600',
     false, 4.6, 92
+  ),
+  (
+    'Classic Novels Box Set',
+    'classic-novels-box-set',
+    'Ten timeless novels in cloth-bound hardcover editions with ribbon bookmarks. A ready-made shelf for any home library.',
+    59.99, 79.99, 40,
+    (SELECT id FROM categories WHERE slug = 'books'),
+    'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600',
+    false, 0, 0
+  ),
+  (
+    'Nature Poetry Collection',
+    'nature-poetry-collection',
+    'An illustrated anthology of poems about forests, seasons and the sea. Printed on recycled cream paper.',
+    18.99, null, 90,
+    (SELECT id FROM categories WHERE slug = 'books'),
+    'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=600',
+    false, 0, 0
+  ),
+  (
+    'Mystery Stories Hardcover',
+    'mystery-stories-hardcover',
+    'Twelve short detective stories for long evenings. Hardcover, 384 pages, with a sewn binding that lies flat.',
+    24.99, 32.99, 70,
+    (SELECT id FROM categories WHERE slug = 'books'),
+    'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600',
+    false, 0, 0
+  ),
+  (
+    'World History Hardcover',
+    'world-history-hardcover',
+    'From the first cities to the digital age in 560 pages, with maps, timelines and a detailed index.',
+    34.99, null, 55,
+    (SELECT id FROM categories WHERE slug = 'books'),
+    'https://images.unsplash.com/photo-1589998059171-988d887df646?w=600',
+    false, 0, 0
   );
 
 -- ============================================================
