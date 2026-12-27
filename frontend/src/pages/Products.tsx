@@ -85,14 +85,16 @@ export default function Products() {
             {featured ? 'Featured Products' : searchQuery ? `Search: "${searchQuery}"` : category ? categories.find(c => c.slug === category)?.name || 'Products' : 'Shop All Products'}
           </h1>
           <div className="divider-accent" />
-          <p className="products-page__subtitle">
-            {products.length} products
-          </p>
-          {(category || featured || searchQuery) && (
-            <button className="products-page__clear-filters" onClick={() => setSearchParams({})}>
-              Clear Filters
-            </button>
-          )}
+          <div className="products-page__summary">
+            <p className="products-page__subtitle">
+              {products.length} products
+            </p>
+            {(category || featured || searchQuery) && (
+              <button className="products-page__clear-filters" onClick={() => setSearchParams({})}>
+                Clear Filters
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
