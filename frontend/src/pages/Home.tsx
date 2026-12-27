@@ -4,7 +4,7 @@ import { Star, ShoppingCart, ArrowRight, ChevronRight, AlertTriangle } from 'luc
 import { useGetFeaturedProductsQuery, useGetCategoriesQuery } from '../store/api/productsApi';
 import type { Product } from '../types';
 import { MOCK_FEATURED, MOCK_CATEGORIES } from '../data/mockData';
-import { CATEGORY_IMAGES, PLACEHOLDER_IMAGE } from '../constants';
+import { ALL_PRODUCTS_IMAGE, CATEGORY_IMAGES, PLACEHOLDER_IMAGE } from '../constants';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import { useAddToCart } from '../hooks/useAddToCart';
 import './Home.scss';
@@ -96,15 +96,13 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 }
 
 // ---- CategoryCard ----
-function CategoryCard({ name, slug, imageUrl }: { name: string; slug: string; imageUrl: string | null }) {
-  const bgImage = imageUrl || CATEGORY_IMAGES[slug] || PLACEHOLDER_IMAGE;
-
+function CategoryCard({ name, to, image, last }: { name: string; to: string; image: string; last?: boolean }) {
   return (
-    <motion.div className="category-card" variants={fadeInUp}>
-      <Link to={`/products?category=${slug}`} className="category-card__link">
+    <motion.div className={`category-card${last ? ' category-card--last' : ''}`} variants={fadeInUp}>
+      <Link to={to} className="category-card__link">
         <div
           className="category-card__bg"
-          style={{ backgroundImage: `url(${bgImage})` }}
+          style={{ backgroundImage: `url(${image})` }}
         />
         <div className="category-card__overlay" />
         <div className="category-card__content">
@@ -264,7 +262,7 @@ export default function Home() {
 
           {categoriesLoading && (
             <div className="categories__grid">
-              {Array.from({ length: 4 }, (_, i) => (
+              {Array.from({ length: 6 }, (_, i) => (
                 <div key={i} className="category-card category-card--skeleton">
                   <div className="category-card__skeleton-bg" />
                   <div className="category-card__skeleton-line" />
@@ -285,10 +283,11 @@ export default function Home() {
                 <CategoryCard
                   key={cat.id}
                   name={cat.name}
-                  slug={cat.slug}
-                  imageUrl={cat.image_url}
+                  to={`/products?category=${cat.slug}`}
+                  image={cat.image_url || CATEGORY_IMAGES[cat.slug] || PLACEHOLDER_IMAGE}
                 />
               ))}
+              <CategoryCard name="All Products" to="/products" image={ALL_PRODUCTS_IMAGE} last />
             </motion.div>
           )}
 

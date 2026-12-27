@@ -454,6 +454,15 @@
     padding: $space-6;
   }
 
+  // The last tile takes the rest of its row, so any number of categories leaves no empty place.
+  &--last:nth-child(odd) { grid-column: span 2; }
+
+  @include lg {
+    &--last:nth-child(3n) { grid-column: span 1; }
+    &--last:nth-child(3n + 2) { grid-column: span 2; }
+    &--last:nth-child(3n + 1) { grid-column: span 3; }
+  }
+
   &__link {
     position: relative;
     display: block;

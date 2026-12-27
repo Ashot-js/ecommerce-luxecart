@@ -13,6 +13,9 @@ export const CATEGORY_IMAGES: Record<string, string> = {
   books: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600',
 };
 
+/** Photo of the "All Products" tile on the home page */
+export const ALL_PRODUCTS_IMAGE = 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600';
+
 /** Free shipping threshold in USD */
 export const FREE_SHIPPING_THRESHOLD = 100;
 
