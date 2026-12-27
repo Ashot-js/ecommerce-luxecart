@@ -7,8 +7,17 @@ import { useAddToCart } from '../hooks/useAddToCart';
 import type { ProductFilters } from '../types';
 import { MOCK_PRODUCTS, MOCK_CATEGORIES } from '../data/mockData';
 import { PLACEHOLDER_IMAGE } from '../constants';
+import Select from '../components/Select';
 import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './Products.scss';
+
+const SORTING: { value: NonNullable<ProductFilters['sort_by']>; label: string }[] = [
+  { value: 'newest', label: 'Newest' },
+  { value: 'price_asc', label: 'Price: Low to High' },
+  { value: 'price_desc', label: 'Price: High to Low' },
+  { value: 'rating', label: 'Top Rated' },
+  { value: 'name', label: 'Name A-Z' },
+];
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -104,17 +113,7 @@ export default function Products() {
           <SlidersHorizontal size={16} /> Filters
         </button>
 
-        <select
-          className="products-page__sort"
-          value={sortBy}
-          onChange={(e) => updateFilter('sort_by', e.target.value)}
-        >
-          <option value="newest">Newest</option>
-          <option value="price_asc">Price: Low to High</option>
-          <option value="price_desc">Price: High to Low</option>
-          <option value="rating">Top Rated</option>
-          <option value="name">Name A-Z</option>
-        </select>
+        <Select label="Sort by" value={sortBy} options={SORTING} onChange={(value) => updateFilter('sort_by', value)} />
       </div>
 
       <div className="products-page__body container">

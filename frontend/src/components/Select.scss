@@ -1,0 +1,75 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.select {
+  position: relative;
+  display: flex;
+  min-width: 0;
+
+  &__button {
+    @include flex-between;
+    gap: $space-1;
+    width: 100%;
+    padding: $space-2 $space-3;
+    background: $color-bg-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    color: $color-text-primary;
+    font-family: $font-body;
+    font-size: $fs-sm;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    &:hover, &[aria-expanded='true'] { border-color: $color-burgundy; }
+  }
+
+  &__value { @include text-truncate(1); }
+
+  &__arrow {
+    flex-shrink: 0;
+    color: $color-text-muted;
+    transition: transform $transition-fast;
+
+    [aria-expanded='true'] > & { transform: rotate(180deg); }
+  }
+
+  // Above the sticky header, so that a tap there closes the list too.
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-sticky + 1;
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + #{$space-1});
+    right: 0;
+    z-index: $z-sticky + 2;
+    min-width: 100%;
+    padding: $space-1;
+    background: $color-bg-elevated;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-md;
+    box-shadow: $shadow-lg;
+    list-style: none;
+    scroll-margin-bottom: $space-4;
+    animation: fadeIn $transition-fast;
+  }
+
+  &__option {
+    @include flex-between;
+    gap: $space-3;
+    height: 40px;
+    padding: 0 $space-2;
+    border-radius: $radius-sm;
+    color: $color-text-secondary;
+    font-size: $fs-sm;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--active { background: rgba($color-text-primary, 0.07); color: $color-text-primary; }
+    &[aria-selected='true'] { color: $color-text-primary; font-weight: $fw-medium; }
+
+    svg { flex-shrink: 0; color: $color-burgundy-glow; }
+  }
+}
