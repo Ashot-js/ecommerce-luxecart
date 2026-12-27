@@ -1,8 +1,11 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, ShoppingCart, AlertTriangle } from 'lucide-react';
+import type { RootState } from '../store';
 import { useGetProductsQuery, useGetCategoriesQuery } from '../store/api/productsApi';
+import { setSearchQuery } from '../store/slices/uiSlice';
 import { useAddToCart } from '../hooks/useAddToCart';
 import type { ProductFilters } from '../types';
 import { MOCK_PRODUCTS, MOCK_CATEGORIES } from '../data/mockData';
@@ -21,8 +24,8 @@ const SORTING: { value: NonNullable<ProductFilters['sort_by']>; label: string }[
 ];
 
 export default function Products() {
+  const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [search, setSearch] = useState(searchParams.get('search') || '');
   const [showFilters, setShowFilters] = useState(false);
 
   const category = searchParams.get('category') || undefined;
@@ -36,6 +39,13 @@ export default function Products() {
   });
   const { data: categoriesData, isError: catError } = useGetCategoriesQuery();
   const { add, isAdding } = useAddToCart();
+
+  // One text for this field and for the one in the site header. It follows the address,
+  // so both show the word the page searches for and are empty after Clear Filters.
+  const searchText = useSelector((s: RootState) => s.ui.searchQuery);
+  useEffect(() => {
+    dispatch(setSearchQuery(searchQuery ?? ''));
+  }, [searchQuery, dispatch]);
 
   // Fallback to mock data when API is down
   const mockFiltered = useMemo(() => {
@@ -66,7 +76,7 @@ export default function Products() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    updateFilter('search', search || null);
+    updateFilter('search', searchText.trim() || null);
   };
 
   return (
@@ -87,7 +97,7 @@ export default function Products() {
               {featured ? 'Featured Products' : searchQuery ? `Search: "${searchQuery}"` : category ? categories.find(c => c.slug === category)?.name || 'Products' : 'Shop All Products'}
             </h1>
             <p className="products-page__subtitle">
-              {total} products
+              {total} {total === 1 ? 'product' : 'products'}
             </p>
             {(category || featured || searchQuery) && (
               <button className="products-page__clear-filters" onClick={() => setSearchParams({})}>
@@ -101,8 +111,8 @@ export default function Products() {
               <Search size={18} />
               <input
                 type="text" placeholder="Search..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                value={searchText}
+                onChange={(e) => dispatch(setSearchQuery(e.target.value))}
               />
             </form>
 
