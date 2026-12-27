@@ -2,7 +2,7 @@
 @use '../styles/mixins' as *;
 
 .checkout {
-  padding: $space-6 0 $space-16;
+  padding: $space-4 0 $space-16;
 
   &__title {
     font-size: $fs-2xl;
@@ -28,7 +28,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr); // a long product name must not widen the page
     gap: $space-8;
-    margin-top: $space-5;
+    margin-top: $space-4;
 
     @media (min-width: $bp-lg) {
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
