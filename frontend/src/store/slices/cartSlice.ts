@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { api } from '../api/baseApi';
+import { api, waitForServer } from '../api/baseApi';
 import type { CartItem } from '../../types';
 
 interface CartState {
@@ -35,10 +35,12 @@ export const cartApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getCart: builder.query<{ data: CartItem[] }, void>({
       query: () => '/cart',
+      extraOptions: waitForServer,
       providesTags: ['Cart'],
     }),
     getCartCount: builder.query<{ count: number }, void>({
       query: () => '/cart/count',
+      extraOptions: waitForServer,
       providesTags: ['Cart'],
     }),
     addToCart: builder.mutation<{ data: CartItem }, { product_id: string; quantity: number }>({

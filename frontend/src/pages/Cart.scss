@@ -80,16 +80,11 @@
     color: $color-text-muted;
   }
 
-  &__loading,
-  &__error {
+  &__loading {
     padding: $space-8;
     text-align: center;
     color: $color-text-secondary;
     font-size: $fs-sm;
-  }
-
-  &__error {
-    color: $color-error;
   }
 
   &__table-wrapper {

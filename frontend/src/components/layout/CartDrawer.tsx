@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { motion } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
@@ -8,11 +9,12 @@ import {
   useGetCartQuery, useUpdateCartItemMutation, useRemoveCartItemMutation,
 } from '../../store/slices/cartSlice';
 import { PLACEHOLDER_IMAGE } from '../../constants';
+import LoadError from '../LoadError';
 import './CartDrawer.scss';
 
 export default function CartDrawer() {
   const dispatch = useDispatch();
-  const { data: cartData, isLoading } = useGetCartQuery();
+  const { data: cartData, isLoading, isError, error, refetch } = useGetCartQuery();
   const [updateItem] = useUpdateCartItemMutation();
   const [removeItem] = useRemoveCartItemMutation();
   const { isAuthenticated } = useSelector((s: RootState) => s.auth);
@@ -20,10 +22,11 @@ export default function CartDrawer() {
   const items = cartData?.data ?? [];
   const subtotal = items.reduce((sum, item) => sum + (item.product_price ?? 0) * item.quantity, 0);
 
-  if (!isAuthenticated) {
-    dispatch(closeCartDrawer());
-    return null;
-  }
+  useEffect(() => {
+    if (!isAuthenticated) dispatch(closeCartDrawer());
+  }, [isAuthenticated, dispatch]);
+
+  if (!isAuthenticated) return null;
 
   return (
     <>
@@ -61,6 +64,8 @@ export default function CartDrawer() {
             <div className="cart-drawer__empty">
               <p>Loading...</p>
             </div>
+          ) : isError && !cartData ? (
+            <LoadError title="Could not load your cart" error={error} onRetry={refetch} />
           ) : items.length === 0 ? (
             <div className="cart-drawer__empty">
               <ShoppingBag size={48} className="cart-drawer__empty-icon" />

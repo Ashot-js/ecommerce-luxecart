@@ -4,6 +4,7 @@ import { Package, ChevronDown, ChevronUp, Clock, Truck, CheckCircle, XCircle } f
 import { useGetOrdersQuery } from '../store/api/ordersApi';
 import { PLACEHOLDER_IMAGE } from '../constants';
 import type { OrderStatus } from '../types';
+import LoadError from '../components/LoadError';
 import './Orders.scss';
 
 const STATUS_STEPS: { status: OrderStatus; label: string; icon: React.ElementType }[] = [
@@ -19,7 +20,7 @@ const STATUS_COLOR: Record<OrderStatus, string> = {
 };
 
 export default function Orders() {
-  const { data, isLoading } = useGetOrdersQuery();
+  const { data, isLoading, isError, error, refetch } = useGetOrdersQuery();
   const orders = data?.data ?? [];
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -46,6 +47,8 @@ export default function Orders() {
 
         {isLoading ? (
           <div className="orders__loading">Loading orders...</div>
+        ) : isError && !data ? (
+          <LoadError title="Could not load your orders" error={error} onRetry={refetch} />
         ) : orders.length === 0 ? (
           <div className="orders__empty">
             <Package size={64} className="orders__empty-icon" />

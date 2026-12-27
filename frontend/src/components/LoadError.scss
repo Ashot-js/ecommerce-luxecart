@@ -1,0 +1,13 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.load-error {
+  grid-column: 1 / -1; // the cart page is a grid
+  text-align: center;
+  padding: $space-16 $space-4;
+
+  &__icon { margin-bottom: $space-4; color: $color-text-muted; }
+  &__title { margin-bottom: $space-3; color: $color-text-primary; }
+  &__text { margin-bottom: $space-6; color: $color-text-secondary; }
+  &__button { @include btn-primary; }
+}

@@ -5,11 +5,13 @@ import { useState } from 'react';
 import { useGetProductQuery } from '../store/api/productsApi';
 import { useAddToCart } from '../hooks/useAddToCart';
 import { PLACEHOLDER_IMAGE } from '../constants';
+import LoadError from '../components/LoadError';
+import ServerWakingBanner from '../components/layout/ServerWakingBanner';
 import './ProductDetail.scss';
 
 export default function ProductDetail() {
   const { slugOrId } = useParams<{ slugOrId: string }>();
-  const { data, isLoading, isError } = useGetProductQuery(slugOrId!);
+  const { data, isLoading, isError, error, refetch } = useGetProductQuery(slugOrId!);
   const { add, isAdding } = useAddToCart();
   const [quantity, setQuantity] = useState(1);
 
@@ -18,6 +20,7 @@ export default function ProductDetail() {
   if (isLoading) {
     return (
       <div className="product-detail">
+        <ServerWakingBanner what="the product" />
         <div className="container">
           <div className="product-detail__loading">Loading...</div>
         </div>
@@ -25,7 +28,17 @@ export default function ProductDetail() {
     );
   }
 
-  if (isError || !product) {
+  if (isError && !data && (error as { status?: number | string }).status !== 404) {
+    return (
+      <div className="product-detail">
+        <div className="container">
+          <LoadError title="Could not load the product" error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
+
+  if (!product) {
     return (
       <div className="product-detail">
         <div className="container">

@@ -1,10 +1,11 @@
-import { api } from './baseApi';
+import { api, waitForServer } from './baseApi';
 import type { Order, ShippingInfo } from '../../types';
 
 export const ordersApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getOrders: builder.query<{ data: Order[] }, void>({
       query: () => '/orders',
+      extraOptions: waitForServer,
       providesTags: (result) =>
         result
           ? [
@@ -25,7 +26,8 @@ export const ordersApi = api.injectEndpoints({
         method: 'POST',
         body,
       }),
-      invalidatesTags: [{ type: 'Orders', id: 'LIST' }],
+      // The server empties the cart together with the order.
+      invalidatesTags: [{ type: 'Orders', id: 'LIST' }, 'Cart'],
     }),
   }),
 });

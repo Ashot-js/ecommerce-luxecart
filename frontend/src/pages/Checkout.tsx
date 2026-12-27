@@ -7,13 +7,15 @@ import { useGetCartQuery } from '../store/slices/cartSlice';
 import { useCreateOrderMutation } from '../store/api/ordersApi';
 import { PLACEHOLDER_IMAGE, TAX_RATE, FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '../constants';
 import type { ShippingInfo } from '../types';
+import LoadError from '../components/LoadError';
+import { PageLoader } from '../components/auth/Guards';
 import './Checkout.scss';
 import { apiErrorText } from '../utils/apiError';
 
 export default function Checkout() {
   const navigate = useNavigate();
-  const { data: cartData } = useGetCartQuery();
-  const [createOrder, { isLoading }] = useCreateOrderMutation();
+  const { data: cartData, isLoading: cartLoading, isError, error, refetch } = useGetCartQuery();
+  const [createOrder, { isLoading, isSuccess }] = useCreateOrderMutation();
   const items = cartData?.data ?? [];
 
   const [form, setForm] = useState<ShippingInfo>({
@@ -53,6 +55,19 @@ export default function Checkout() {
       toast.error(apiErrorText(err, 'Failed to place order'));
     }
   };
+
+  // After the order the cart is empty while the page of orders is still opening.
+  if (cartLoading || isSuccess) return <PageLoader />;
+
+  if (isError && !cartData) {
+    return (
+      <div className="checkout">
+        <div className="container">
+          <LoadError title="Could not load your cart" error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

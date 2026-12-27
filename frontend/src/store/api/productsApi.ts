@@ -61,6 +61,7 @@ export const productsApi = api.injectEndpoints({
 
     getProduct: builder.query<{ data: Product }, string>({
       query: (slugOrId) => `/products/${slugOrId}`,
+      extraOptions: waitForServer,
       keepUnusedDataFor: KEEP_FOR_BACK,
       providesTags: (_result, _error, slugOrId) => [{ type: 'Product', id: slugOrId }],
     }),

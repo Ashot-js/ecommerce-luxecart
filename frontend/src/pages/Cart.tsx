@@ -9,10 +9,11 @@ import {
 } from '../store/slices/cartSlice';
 import { TAX_RATE, FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '../constants';
 import { apiErrorText } from '../utils/apiError';
+import LoadError from '../components/LoadError';
 import './Cart.scss';
 
 const Cart = () => {
-  const { data, isLoading, isError } = useGetCartQuery();
+  const { data, isLoading, isError, error, refetch } = useGetCartQuery();
   const [updateCartItem] = useUpdateCartItemMutation();
   const [removeCartItem] = useRemoveCartItemMutation();
 
@@ -43,8 +44,18 @@ const Cart = () => {
     }
   };
 
+  if (isError && !data) {
+    return (
+      <div className="cart">
+        <div className="cart__container">
+          <LoadError title="Could not load your cart" error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
+
   // ---- Empty State ----
-  if (!isLoading && (!items || items.length === 0)) {
+  if (!isLoading && items.length === 0) {
     return (
       <div className="cart">
         <div className="cart__container">
@@ -88,13 +99,7 @@ const Cart = () => {
             <div className="cart__loading">Loading cart…</div>
           )}
 
-          {isError && (
-            <div className="cart__error">
-              Failed to load cart. Please try again.
-            </div>
-          )}
-
-          {!isLoading && !isError && (
+          {!isLoading && (
             <div className="cart__table-wrapper">
               <table className="cart__table">
                 <thead>
